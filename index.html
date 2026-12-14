@@ -12,59 +12,73 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="icon" href="icons/icon-192.png">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="barra">
     <div class="marca">
-      <img src="icons/icon-192.png" alt="" class="logo">
-      <div>
-        <h1>Lara Gu<span class="ia">IA</span></h1>
-        <p id="nombre-ruta" class="sub"></p>
-      </div>
+      <h1>Lara Gu<span class="ia">IA</span></h1>
+      <p id="nombre-ruta" class="sub"></p>
     </div>
     <div class="estados">
       <button id="estado-gps" class="chip" type="button">GPS: apagado</button>
       <span id="estado-red" class="chip">—</span>
-      <label class="chip selector">Idioma
+      <label class="chip selector"><span class="oculto-movil">Idioma</span>
         <select id="idioma"></select>
       </label>
-      <button id="btn-config" class="chip boton-config" type="button">⚙ Configuración</button>
+      <button id="chip-musica" class="chip" type="button" hidden>♪</button>
+      <button id="btn-config" class="chip redondo" type="button" aria-label="Configuración">⚙</button>
     </div>
   </header>
 
-  <main class="cuerpo">
-    <section class="mapa-caja">
-      <svg id="mapa" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-label="Mapa de la ruta"></svg>
-      <p class="nota-mapa">Trazado aproximado · <span id="dist-siguiente"></span></p>
+  <section class="perfil-caja">
+    <svg id="perfil" viewBox="0 0 1180 330" preserveAspectRatio="xMidYMax meet" aria-label="Perfil de la subida"></svg>
+  </section>
+
+  <main class="tarjetas">
+    <section class="card ahora">
+      <p class="kicker" id="ahora-kicker"><span class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="ahora-estado">Listos para salir</span></p>
+      <h2 id="ahora-titulo">Lara Guía</h2>
+      <div id="ahora-texto" class="ahora-texto">Pulsa «Empezar viaje», elige el viaje y Lara irá contando los puntos por donde paséis.</div>
+      <div class="controles">
+        <button id="btn-empezar" class="b primario">▶ Empezar viaje</button>
+        <button id="btn-bienvenida" class="b primario" hidden>👋 Bienvenida</button>
+        <button id="btn-pausa" class="b primario" hidden>⏸ Pausa</button>
+        <button id="btn-parar" class="b" hidden>⏹ Callar</button>
+        <input type="checkbox" id="auto" checked hidden>
+        <button id="btn-auto" class="b auto-btn" type="button">⏸ Paradas auto</button>
+      </div>
     </section>
 
-    <section class="panel">
-      <div class="ahora">
-        <p class="etiqueta">Ahora</p>
-        <h2 id="ahora-titulo">Listos para salir</h2>
-        <p id="ahora-texto" class="ahora-texto">Pulsa «Empezar viaje», elige el viaje y Lara irá contando los puntos por donde paséis.</p>
+    <section class="card sig">
+      <p class="kicker gris">Siguiente</p>
+      <h3 id="sig-titulo">—</h3>
+      <div id="sig-dist" class="sig-dist"></div>
+      <p id="sig-info" class="sig-info"></p>
+      <span id="sig-pill" class="pill" hidden>Salta sola al llegar</span>
+      <div class="sig-botones">
+        <button id="btn-paradas" class="b" type="button">☰ Paradas</button>
+        <button id="btn-terminar" class="b" hidden>🏁 Terminar</button>
       </div>
-
-      <div class="controles">
-        <button id="btn-empezar" class="btn grande primario">▶ Empezar viaje</button>
-        <button id="btn-bienvenida" class="btn grande primario" hidden>👋 Bienvenida</button>
-        <button id="btn-pausa" class="btn grande" hidden>⏸ Pausa</button>
-        <button id="btn-parar" class="btn grande" hidden>⏹ Callar</button>
-      </div>
-
-      <div class="modo">
-        <input type="checkbox" id="auto" checked hidden>
-        <button id="btn-auto" class="btn auto-btn" type="button">⏸ Pausar paradas automáticas</button>
-        <button id="btn-editar" class="btn">✎ Editar paradas</button>
-        <button id="btn-terminar" class="btn" hidden>🏁 Terminar viaje</button>
-      </div>
-
-      <p class="etiqueta">Paradas · toca una para contarla a mano</p>
-      <ol id="lista-paradas" class="paradas"></ol>
-
     </section>
   </main>
+
+  <dialog id="dlg-paradas" class="dlg ancho">
+    <div class="dlg-cab"><h2>Paradas</h2>
+      <div class="fila sin-margen"><button id="btn-editar" class="btn">✎ Editar paradas</button><button id="paradas-cerrar" class="btn primario">Cerrar</button></div>
+    </div>
+    <div class="paradas-cuerpo">
+      <div class="mapa-caja">
+        <svg id="mapa" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-label="Mapa de las paradas"></svg>
+        <p class="nota-mapa">Mapa aproximado · <span id="dist-siguiente"></span></p>
+      </div>
+      <div class="paradas-lista">
+        <p class="mini">Toca una parada para que Lara la cuente ahora.</p>
+        <ol id="lista-paradas" class="paradas"></ol>
+      </div>
+    </div>
+  </dialog>
 
 
   <dialog id="viaje" class="dlg">

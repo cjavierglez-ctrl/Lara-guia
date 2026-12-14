@@ -9,6 +9,15 @@ window.LARA_RUTA = {
   // Modelo híbrido (aprobado por Javier, 14-dic-2026): un solo mapa de puntos para toda la isla,
   // que saltan por cercanía vaya por donde vaya el taxi. Una «ruta» es solo un nombre y un saludo
   // (una parada manual con saludo: true) que se elige al empezar el viaje.
+  // Altitud aproximada de cada punto (metros), solo para dibujar el perfil de la subida.
+  // Los puntos sin altitud aquí la calculan a partir de los puntos cercanos.
+  altitudes: {
+    "p1-salida-puerto": 40, "p-jardin-botanico": 100, "p2-plataneras": 170, "humboldt": 320,
+    "p3-entrada-orotava": 330, "casco-orotava": 350, "pino-alto": 650, "la-caldera": 1200,
+    "mataznos": 1400, "piedra-rosa": 1480, "pinar-pinocheras": 1750, "portillo": 2050,
+    "narices-teide": 2100, "roques-garcia": 2150, "minas-san-jose": 2330, "teleferico": 2356,
+    "ucanca": 2050, "boca-tauce": 2050, "izana": 2390, "el-valle": 1900, "chipeque": 1700
+  },
   rutas: [
     { id: "teide", nombre: "Excursión al Teide", bienvenida: "p0-bienvenida" },
     { id: "libre", nombre: "Viaje libre (sin saludo)", bienvenida: null }

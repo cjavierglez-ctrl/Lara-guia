@@ -1,6 +1,6 @@
 // Guarda toda la app en el iPad para que funcione sin cobertura.
 // Sube VERSION cada vez que cambien textos, audios o código.
-const VERSION = "lara-guia-v21";
+const VERSION = "lara-guia-v22";
 // La lista de canciones está en data/musica.js.
 importScripts("data/musica.js");
 const MUSICA = (self.LARA_MUSICA || []).map((c) => c.archivo);
@@ -11,6 +11,8 @@ const ARCHIVOS = [
   "app.js",
   "data/ruta-teide.js",
   "data/musica.js",
+  "fonts/fraunces.woff2",
+  "fonts/inter.woff2",
   "manifest.webmanifest",
   "icons/icon-180.png",
   "icons/icon-192.png",
