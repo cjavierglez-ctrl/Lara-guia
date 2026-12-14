@@ -41,7 +41,13 @@ window.LARA_RUTA = {
     [28.3045, -16.5650],
     [28.2850, -16.5900],
     [28.2700, -16.6030],
-    [28.2560, -16.6150]
+    [28.2560, -16.6150],
+    [28.2547, -16.6257],
+    [28.2231, -16.6310],
+    [28.2111, -16.6351],
+    [28.2102, -16.6570],
+    [28.2142, -16.6784],
+    [28.2384, -16.6983]
   ],
   paradas: [
     {
@@ -127,16 +133,768 @@ window.LARA_RUTA = {
       texto: {},
       audio: {}
     },
+    // ---- Puntos del inventario (12-nov-2026): sin texto todavía. Lara no dice nada hasta que tengan texto.es ----
     {
-      id: "p9-parque-nacional",
-      titulo: "Parque Nacional del Teide",
-      lugar: "El Portillo",
-      automatica: true,
-      coords: [28.305483, -16.566258],
-      radio: 500,
-      estado: "pendiente",
-      texto: {},
-      audio: {}
+      "id": "casco-orotava",
+      "titulo": "Casco histórico de La Orotava",
+      "lugar": "La Orotava",
+      "automatica": true,
+      "coords": [
+        28.39056,
+        -16.52472
+      ],
+      "radio": 150,
+      "estado": "pendiente",
+      "nota": "Villa exenta desde 1648 por Felipe IV. Iglesia de la Concepción, la gran obra barroca de Canarias (actual de 1768-1788, sobre una ermita de 1516; ayudaron con dinero los emigrantes en Cuba). Casa de los Balcones, casona del siglo XVII con balcones de tea.",
+      "tramo": "La Orotava",
+      "carretera": "Centro de la villa (no siempre se pasa)",
+      "lado": "por confirmar",
+      "capitulo": "Conquista y época dorada (vino); indianos",
+      "prioridad": "principal",
+      "verificacion": "Aproximada: centro de la villa según Wikipedia. Javier debe fijar el punto exacto con el editor",
+      "ubicacionDudosa": true,
+      "fuentes": [
+        "https://es.wikipedia.org/wiki/La_Orotava",
+        "https://www.webtenerife.co.uk/tenerife/art-and-culture/architecture/traditional/iglesia-de-la-concepcion-la-orotava/",
+        "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/orotava/places-interest/casa-balcones/"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "pino-alto",
+      "titulo": "Mirador de Pino Alto",
+      "lugar": "TF-21 baja",
+      "automatica": false,
+      "coords": null,
+      "radio": 150,
+      "estado": "pendiente",
+      "nota": "Pequeño mirador sobre el valle, poco concurrido.",
+      "tramo": "TF-21 baja",
+      "carretera": "TF-21 km 5, desvío a La Florida (575 m)",
+      "lado": "por confirmar",
+      "capitulo": "Medianías: agricultura, abandono y emigración",
+      "prioridad": "secundaria",
+      "verificacion": "Sin coordenada en fuentes oficiales: marcarla con el editor al pasar",
+      "ubicacionDudosa": true,
+      "fuentes": [
+        "https://www.laorotava.es/turismo/en/viewpoint-route/"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "la-caldera",
+      "titulo": "Aguamansa · Área recreativa La Caldera",
+      "lugar": "TF-21 media",
+      "automatica": false,
+      "coords": null,
+      "radio": 300,
+      "estado": "pendiente",
+      "nota": "Área recreativa pasado el barrio de Aguamansa, a unos 1.000-1.200 m, en un antiguo cráter volcánico rodeado de pinar canario y monteverde. Punto de partida de senderos.",
+      "tramo": "TF-21 media",
+      "carretera": "Desvío en la TF-21 (km 16,2 según el Ayuntamiento; km 21,2 según otra fuente)",
+      "lado": "por confirmar",
+      "capitulo": "Medianías: abandono y emigración; monteverde",
+      "prioridad": "principal",
+      "verificacion": "Sin coordenada en fuentes oficiales y kilómetro contradictorio: marcarla con el editor al pasar",
+      "ubicacionDudosa": true,
+      "fuentes": [
+        "https://www.laorotava.es/turismo/la-caldera-recreational-area",
+        "https://www.tenerifeon.es/en/facilities/recreational-area/la-caldera"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "mataznos",
+      "titulo": "Mirador de Mataznos",
+      "lugar": "TF-21 media",
+      "automatica": true,
+      "coords": [
+        28.34978,
+        -16.5254
+      ],
+      "radio": 200,
+      "estado": "pendiente",
+      "nota": "Al borde del bosque de fayas y brezos, donde empieza el pinar canario. Vista central del valle y, muchos días, del mar de nubes.",
+      "tramo": "TF-21 media",
+      "carretera": "TF-21 km 19 (1.248 m)",
+      "lado": "por confirmar",
+      "capitulo": "Corona Forestal: de la laurisilva al pinar",
+      "prioridad": "principal",
+      "verificacion": "Verificada: coincide con la UTM oficial de Turismo de Tenerife y con una segunda fuente",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.webtenerife.co.uk/what-see/lookout-points/mirador-mataznos/",
+        "https://www.laorotava.es/turismo/en/viewpoint-route/",
+        "https://queverentenerife.es/miradores-de-tenerife/",
+        "https://es.wikipedia.org/wiki/TF-21"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "vista-la-palma",
+      "titulo": "Mirador Vista a La Palma",
+      "lugar": "TF-21 media",
+      "automatica": false,
+      "coords": null,
+      "radio": 150,
+      "estado": "pendiente",
+      "nota": "Con buen tiempo se ve la isla de La Palma y la Caldera de Taburiente.",
+      "tramo": "TF-21 media",
+      "carretera": "TF-21 km 20 (unos 1.350 m)",
+      "lado": "por confirmar",
+      "capitulo": "Canarias como archipiélago",
+      "prioridad": "secundaria",
+      "verificacion": "Sin coordenada en fuentes oficiales: marcarla con el editor",
+      "ubicacionDudosa": true,
+      "fuentes": [
+        "https://www.laorotava.es/turismo/en/viewpoint-route/"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "piedra-rosa",
+      "titulo": "Mirador de la Piedra de la Rosa (Margarita de Piedra)",
+      "lugar": "TF-21 alta",
+      "automatica": true,
+      "coords": [
+        28.34074,
+        -16.52554
+      ],
+      "radio": 200,
+      "estado": "pendiente",
+      "nota": "Dos miradores: uno con vistas al Teide y a La Palma, y otro con una formación volcánica con forma de rosa o margarita, a la que se llega por un paso bajo la carretera.",
+      "tramo": "TF-21 alta",
+      "carretera": "TF-21 km 22,5",
+      "lado": "por confirmar",
+      "capitulo": "Geología: cómo se enfría la lava",
+      "prioridad": "principal",
+      "verificacion": "Verificada: coincide con la UTM oficial de Turismo de Tenerife y con una segunda fuente",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.webtenerife.co.uk/what-see/lookout-points/mirador-piedra-rosa/",
+        "https://queverentenerife.es/miradores-de-tenerife/",
+        "https://es.wikipedia.org/wiki/TF-21"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "portillo",
+      "titulo": "El Portillo · Centro de Visitantes y Jardín Botánico",
+      "lugar": "Parque Nacional (entrada norte)",
+      "automatica": true,
+      "coords": [
+        28.305483,
+        -16.566258
+      ],
+      "radio": 300,
+      "estado": "pendiente",
+      "nota": "Entrada al Parque Nacional. Centro de Visitantes (abre a diario de 9:00 a 16:15) y Jardín Botánico Wolfredo Wildpret, con miradores al mar de nubes y a la cara este del Teide, Montaña Blanca y La Fortaleza.",
+      "tramo": "Parque Nacional (entrada norte)",
+      "carretera": "TF-21 km 32,5 (la TF-21 entra en el Parque hacia el km 31,5)",
+      "lado": "por confirmar",
+      "capitulo": "Echeyde sagrado; Patrimonio Mundial (2007)",
+      "prioridad": "principal",
+      "verificacion": "Oficial: mapa de miradores del Parque Nacional del Teide 2025",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8",
+        "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/asomese-parque-nacional-teide_tcm30-68634.pdf"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "arenas-negras",
+      "titulo": "Mirador de Arenas Negras",
+      "lugar": "Parque Nacional",
+      "automatica": false,
+      "coords": [
+        28.294715,
+        -16.564235
+      ],
+      "radio": 150,
+      "estado": "pendiente",
+      "nota": "Volcán de Arenas Negras, al inicio de la ruta de Siete Cañadas, con la pared de la caldera de hasta 330 m.",
+      "tramo": "Parque Nacional",
+      "carretera": "TF-21 km 33,5 (100 m a pie)",
+      "lado": "por confirmar",
+      "capitulo": "Geología",
+      "prioridad": "secundaria",
+      "verificacion": "Oficial: mapa de miradores del Parque Nacional del Teide 2025",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "minas-san-jose",
+      "titulo": "Minas de San José",
+      "lugar": "Parque Nacional",
+      "automatica": true,
+      "coords": [
+        28.265783,
+        -16.588747
+      ],
+      "radio": 250,
+      "estado": "pendiente",
+      "nota": "Antigua explotación a cielo abierto de piedra pómez, de paisaje casi lunar. A un lado, las lavas de Montaña Rajada; al otro, el circo de Las Cañadas.",
+      "tramo": "Parque Nacional",
+      "carretera": "TF-21 km 38,5 (miradores a ambos lados)",
+      "lado": "miradores a los dos lados",
+      "capitulo": "Usos tradicionales: extracción de piedra pómez",
+      "prioridad": "principal",
+      "verificacion": "Oficial: mapa de miradores del Parque Nacional del Teide 2025",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8",
+        "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/asomese-parque-nacional-teide_tcm30-68634.pdf"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "tabonal-negro",
+      "titulo": "Mirador del Tabonal Negro",
+      "lugar": "Parque Nacional",
+      "automatica": true,
+      "coords": [
+        28.257688,
+        -16.610749
+      ],
+      "radio": 200,
+      "estado": "pendiente",
+      "nota": "Colada negra del volcán Montaña Blanca. La «tabona» era el utensilio cortante de obsidiana que usaban los guanches.",
+      "tramo": "Parque Nacional",
+      "carretera": "TF-21 km 41,1",
+      "lado": "por confirmar",
+      "capitulo": "Guanches: la tabona de obsidiana",
+      "prioridad": "principal",
+      "verificacion": "Oficial: mapa de miradores del Parque Nacional del Teide 2025",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8",
+        "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/asomese-parque-nacional-teide_tcm30-68634.pdf"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "teleferico",
+      "titulo": "Base del Teide · Teleférico",
+      "lugar": "Parque Nacional",
+      "automatica": true,
+      "coords": [
+        28.254743,
+        -16.62575
+      ],
+      "radio": 250,
+      "estado": "pendiente",
+      "nota": "Estación base del teleférico, que sube a La Rambleta (3.555 m). Vista de Las Cañadas, de la pared de la caldera y de la fuerte pendiente del Teide.",
+      "tramo": "Parque Nacional",
+      "carretera": "Acceso desde la TF-21 km 42,8",
+      "lado": "por confirmar",
+      "capitulo": "Teide hoy: turismo y Patrimonio Mundial",
+      "prioridad": "principal",
+      "verificacion": "Oficial: mapa de miradores del Parque Nacional del Teide 2025",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8",
+        "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/asomese-parque-nacional-teide_tcm30-68634.pdf"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "majua",
+      "titulo": "Miradores de Majúa",
+      "lugar": "Parque Nacional",
+      "automatica": false,
+      "coords": [
+        28.252738,
+        -16.625553
+      ],
+      "radio": 200,
+      "estado": "pendiente",
+      "nota": "Domo volcánico de Majúa, con huellas de la extracción de pómez; enfrente, el Teide con el teleférico. Muy cerca de la base del teleférico: mejor no activarlo a la vez.",
+      "tramo": "Parque Nacional",
+      "carretera": "TF-21 km 43,1-43,9 (cuatro miradores)",
+      "lado": "por confirmar",
+      "capitulo": "Usos tradicionales: minería de pómez",
+      "prioridad": "secundaria",
+      "verificacion": "Oficial: mapa de miradores del Parque Nacional del Teide 2025",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "canada-blanca",
+      "titulo": "Cañada Blanca · Parador y Centro de Visitantes",
+      "lugar": "Parque Nacional",
+      "automatica": false,
+      "coords": [
+        28.224242,
+        -16.627128
+      ],
+      "radio": 250,
+      "estado": "pendiente",
+      "nota": "Junto al Parador de Las Cañadas del Teide y la ermita de Nuestra Señora de las Nieves. Desde el centro de visitantes se ven el Teide, los Roques de García y Guajara.",
+      "tramo": "Parque Nacional",
+      "carretera": "TF-21 km 46,5",
+      "lado": "por confirmar",
+      "capitulo": "Teide hoy: turismo y conservación",
+      "prioridad": "secundaria",
+      "verificacion": "Oficial: mapa de miradores del Parque Nacional del Teide 2025",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8",
+        "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/asomese-parque-nacional-teide_tcm30-68634.pdf",
+        "https://es.wikipedia.org/wiki/Parque_nacional_del_Teide"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "roques-garcia",
+      "titulo": "Roques de García · Mirador de La Ruleta",
+      "lugar": "Parque Nacional",
+      "automatica": true,
+      "coords": [
+        28.223104,
+        -16.630996
+      ],
+      "radio": 250,
+      "estado": "pendiente",
+      "nota": "El mirador más visitado del Parque: Roques de García, el llano de Ucanca, la pared de la caldera y el Teide con Pico Viejo detrás.",
+      "tramo": "Parque Nacional",
+      "carretera": "TF-21 km 46,5",
+      "lado": "lateral oeste de la vía",
+      "capitulo": "Echeyde y geología de la caldera",
+      "prioridad": "principal",
+      "verificacion": "Oficial: mapa de miradores del Parque Nacional del Teide 2025",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8",
+        "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/asomese-parque-nacional-teide_tcm30-68634.pdf"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "azulejos",
+      "titulo": "Mirador de Los Azulejos",
+      "lugar": "Parque Nacional",
+      "automatica": false,
+      "coords": [
+        28.218556,
+        -16.627898
+      ],
+      "radio": 150,
+      "estado": "pendiente",
+      "nota": "Rocas de tonos verdosos; desde lo alto se ve el llano de Ucanca, y el panel explica la erosión por hielo y calor y el origen de su color.",
+      "tramo": "Parque Nacional",
+      "carretera": "TF-21 km 47",
+      "lado": "por confirmar",
+      "capitulo": "Geología: el color de las rocas",
+      "prioridad": "secundaria",
+      "verificacion": "Oficial: mapa de miradores del Parque Nacional del Teide 2025",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8",
+        "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/asomese-parque-nacional-teide_tcm30-68634.pdf"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "ucanca",
+      "titulo": "Llano de Ucanca",
+      "lugar": "Parque Nacional",
+      "automatica": true,
+      "coords": [
+        28.2111,
+        -16.635076
+      ],
+      "radio": 300,
+      "estado": "pendiente",
+      "nota": "La mayor cañada del Parque, con el Teide, Pico Viejo, los Roques de García, Los Azulejos y el roque de La Catedral, de unos 144 m.",
+      "tramo": "Parque Nacional",
+      "carretera": "TF-21 km 48,7 (segundo mirador en el km 49,9)",
+      "lado": "por confirmar",
+      "capitulo": "Geología; pastoreo en Las Cañadas",
+      "prioridad": "principal",
+      "verificacion": "Oficial: mapa de miradores del Parque Nacional del Teide 2025",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8",
+        "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/asomese-parque-nacional-teide_tcm30-68634.pdf"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "zapatilla-reina",
+      "titulo": "Zapatilla de la Reina",
+      "lugar": "Parque Nacional",
+      "automatica": false,
+      "coords": [
+        28.210209,
+        -16.657029
+      ],
+      "radio": 150,
+      "estado": "pendiente",
+      "nota": "Roque tallado por la erosión con forma de zapato de tacón.",
+      "tramo": "Parque Nacional",
+      "carretera": "TF-21 km 50,5 (unos 100 m a pie)",
+      "lado": "por confirmar",
+      "capitulo": "Geología: erosión",
+      "prioridad": "secundaria",
+      "verificacion": "Mapa oficial del Parque, leído de forma indirecta: confirmar en la prueba",
+      "ubicacionDudosa": true,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8",
+        "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/asomese-parque-nacional-teide_tcm30-68634.pdf"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "boca-tauce",
+      "titulo": "Boca Tauce",
+      "lugar": "Parque Nacional",
+      "automatica": true,
+      "coords": [
+        28.214201,
+        -16.678377
+      ],
+      "radio": 250,
+      "estado": "pendiente",
+      "nota": "Cruce de la TF-21 con la TF-38. Primera vista completa del Teide y Pico Viejo con sus coladas de lava. Al lado, el museo de sitio Juan Évora (km 53,2).",
+      "tramo": "Parque Nacional",
+      "carretera": "TF-21 km 53, cruce con la TF-38",
+      "lado": "por confirmar",
+      "capitulo": "Echeyde: el edificio Teide-Pico Viejo",
+      "prioridad": "principal",
+      "verificacion": "Mapa oficial del Parque, leído de forma indirecta: confirmar en la prueba",
+      "ubicacionDudosa": true,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8",
+        "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/asomese-parque-nacional-teide_tcm30-68634.pdf"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "narices-teide",
+      "titulo": "Mirador de las Narices del Teide",
+      "lugar": "Parque Nacional (TF-38)",
+      "automatica": true,
+      "coords": [
+        28.238366,
+        -16.698286
+      ],
+      "radio": 300,
+      "estado": "pendiente",
+      "nota": "Bocas de la erupción de 1798 en la ladera de Pico Viejo, las «narices»: la última dentro del Parque y la más larga de la historia de Tenerife. Coladas negras y Pico Viejo de frente.",
+      "tramo": "Parque Nacional (TF-38)",
+      "carretera": "TF-38 km 3,2",
+      "lado": "por confirmar",
+      "capitulo": "Volcanes históricos: la erupción de 1798",
+      "prioridad": "principal",
+      "verificacion": "Mapa oficial del Parque, leído de forma indirecta: confirmar en la prueba (cuadra con el mapa de Komoot del mirador)",
+      "ubicacionDudosa": true,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8",
+        "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/asomese-parque-nacional-teide_tcm30-68634.pdf",
+        "https://www.komoot.com/pt-pt/highlight/326074"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "humboldt",
+      "titulo": "Mirador de Humboldt",
+      "lugar": "Variante este (Cuesta de la Villa)",
+      "automatica": true,
+      "coords": [
+        28.40779,
+        -16.50728
+      ],
+      "radio": 200,
+      "estado": "pendiente",
+      "nota": "Mirador a 320 m con todo el valle de La Orotava: Puerto de la Cruz, La Orotava, Los Realejos y el Teide al fondo. Homenaje a Alexander von Humboldt, que visitó Tenerife en 1799; tiene escultura y placa (inaugurado en 2010).",
+      "tramo": "Variante este (Cuesta de la Villa)",
+      "carretera": "Carretera La Orotava–Santa Cruz, antes de la Cuesta de la Villa (320 m)",
+      "lado": "por confirmar",
+      "capitulo": "Valle de Taoro guanche y su mencey; Humboldt (1799)",
+      "prioridad": "principal",
+      "verificacion": "Verificada: coincide con la UTM oficial de Turismo de Tenerife y con una segunda fuente",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.webtenerife.co.uk/what-see/lookout-points/mirador-humboldt/",
+        "http://www.medianiasdetenerife.com/ficha.cfm?id=338&titulo=Mirador+de+Humboldt",
+        "https://www.laorotava.es/turismo/en/viewpoint-route/",
+        "https://queverentenerife.es/miradores-de-tenerife/"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "ortuno",
+      "titulo": "Mirador de Ortuño",
+      "lugar": "Variante TF-24",
+      "automatica": false,
+      "coords": [
+        28.40565,
+        -16.42389
+      ],
+      "radio": 200,
+      "estado": "pendiente",
+      "nota": "Mirador de piedra con las primeras vistas del Parque Nacional, la costa noroeste y el mar de nubes.",
+      "tramo": "Variante TF-24",
+      "carretera": "TF-24 pasado el km 19",
+      "lado": "por confirmar",
+      "capitulo": "Medianías y bosque",
+      "prioridad": "secundaria",
+      "verificacion": "Una sola fuente (no oficial): confirmar en la prueba",
+      "ubicacionDudosa": true,
+      "fuentes": [
+        "https://queverentenerife.es/miradores-de-tenerife/"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "chipeque",
+      "titulo": "Mirador de Chipeque (Cumbres del Norte)",
+      "lugar": "Variante TF-24",
+      "automatica": true,
+      "coords": [
+        28.37395,
+        -16.46392
+      ],
+      "radio": 200,
+      "estado": "pendiente",
+      "nota": "Mirador sobre todo el valle de La Orotava, con el Teide y, en días claros, La Palma.",
+      "tramo": "Variante TF-24",
+      "carretera": "TF-24 km 26",
+      "lado": "por confirmar",
+      "capitulo": "Valle de Taoro visto desde arriba",
+      "prioridad": "principal",
+      "verificacion": "Verificada: coincide con la UTM oficial de Turismo de Tenerife y con una segunda fuente",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.webtenerife.co.uk/what-see/lookout-points/mirador-cumbres-norte-chipeque",
+        "https://queverentenerife.es/miradores-de-tenerife/"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "ayosa",
+      "titulo": "Mirador de Ayosa",
+      "lugar": "Variante TF-24",
+      "automatica": false,
+      "coords": [
+        28.35611,
+        -16.46814
+      ],
+      "radio": 150,
+      "estado": "pendiente",
+      "nota": "Mirador escondido entre pinos a unos 2.000 m.",
+      "tramo": "Variante TF-24",
+      "carretera": "TF-24 km 28 (unos 2.000 m)",
+      "lado": "por confirmar",
+      "capitulo": "Corona Forestal",
+      "prioridad": "secundaria",
+      "verificacion": "UTM de Turismo de Tenerife (una sola fuente)",
+      "ubicacionDudosa": true,
+      "fuentes": [
+        "https://www.webtenerife.co.uk/what-see/lookout-points/mirador-ayosa/"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "el-valle",
+      "titulo": "Mirador de El Valle y La Tarta",
+      "lugar": "Variante TF-24",
+      "automatica": true,
+      "coords": [
+        28.334916,
+        -16.491314
+      ],
+      "radio": 250,
+      "estado": "pendiente",
+      "nota": "El valle de La Orotava, de unos 500.000 años, y el Teide. Muy cerca, La Tarta: capas de lava y ceniza de colores, como un pastel.",
+      "tramo": "Variante TF-24",
+      "carretera": "TF-24 km 31,7-31,9",
+      "lado": "por confirmar",
+      "capitulo": "Geología: cómo nació el valle de La Orotava",
+      "prioridad": "principal",
+      "verificacion": "Oficial: mapa de miradores del Parque Nacional del Teide 2025",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8",
+        "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/asomese-parque-nacional-teide_tcm30-68634.pdf"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "igueque",
+      "titulo": "Mirador de Igueque",
+      "lugar": "Variante TF-24",
+      "automatica": false,
+      "coords": [
+        28.329849,
+        -16.489655
+      ],
+      "radio": 150,
+      "estado": "pendiente",
+      "nota": "Pinar del valle de La Orotava y mar de nubes del norte.",
+      "tramo": "Variante TF-24",
+      "carretera": "TF-24 km 32,8",
+      "lado": "por confirmar",
+      "capitulo": "Corona Forestal",
+      "prioridad": "secundaria",
+      "verificacion": "Oficial: mapa de miradores del Parque Nacional del Teide 2025",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "montana-limon",
+      "titulo": "Mirador de Montaña Limón",
+      "lugar": "Variante TF-24",
+      "automatica": false,
+      "coords": [
+        28.313624,
+        -16.501116
+      ],
+      "radio": 150,
+      "estado": "pendiente",
+      "nota": "Pequeño valle con muchos volcanes, algunos de erupciones en fisura.",
+      "tramo": "Variante TF-24",
+      "carretera": "TF-24 km 35,4",
+      "lado": "por confirmar",
+      "capitulo": "Geología",
+      "prioridad": "secundaria",
+      "verificacion": "Oficial: mapa de miradores del Parque Nacional del Teide 2025",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "izana",
+      "titulo": "Observatorio del Teide (Izaña)",
+      "lugar": "Variante TF-24",
+      "automatica": true,
+      "coords": [
+        28.302749,
+        -16.519643
+      ],
+      "radio": 300,
+      "estado": "pendiente",
+      "nota": "Torres y cúpulas del Observatorio del Teide, del Instituto de Astrofísica de Canarias, en marcha desde 1964 a 2.390 m. Desde el Corral del Niño, el Llano de El Río con volcanes de 1704 y 1705.",
+      "tramo": "Variante TF-24",
+      "carretera": "TF-24 km 37-38 (mirador Corral del Niño)",
+      "lado": "por confirmar",
+      "capitulo": "Canarias hoy: ciencia y cielo",
+      "prioridad": "principal",
+      "verificacion": "Oficial: mapa de miradores del Parque Nacional del Teide 2025 (mirador); observatorio en 28.3000,-16.5097 según Wikipedia",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8",
+        "https://en.wikipedia.org/wiki/Teide_Observatory"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "caramujo",
+      "titulo": "Roque del Caramujo",
+      "lugar": "Variante TF-24",
+      "automatica": false,
+      "coords": [
+        28.307172,
+        -16.536475
+      ],
+      "radio": 150,
+      "estado": "pendiente",
+      "nota": "Sendero accesible hasta el roque, con restos de cabañas de pastores y el valle de La Orotava.",
+      "tramo": "Variante TF-24",
+      "carretera": "TF-24 km 39,8 (263 m a pie, sendero adaptado)",
+      "lado": "por confirmar",
+      "capitulo": "Pastoreo en la cumbre",
+      "prioridad": "secundaria",
+      "verificacion": "Oficial: mapa de miradores del Parque Nacional del Teide 2025",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8"
+      ],
+      "texto": {},
+      "audio": {}
+    },
+    {
+      "id": "guamaso",
+      "titulo": "Mirador Alto de Guamaso",
+      "lugar": "Variante TF-24",
+      "automatica": false,
+      "coords": [
+        28.306249,
+        -16.55842
+      ],
+      "radio": 150,
+      "estado": "pendiente",
+      "nota": "Pinar del Portillo y, a unos 290 m por sendero adaptado, tagorores: estructuras de piedra.",
+      "tramo": "Variante TF-24",
+      "carretera": "TF-24 km 42,5",
+      "lado": "por confirmar",
+      "capitulo": "Guanches: los tagorores",
+      "prioridad": "secundaria",
+      "verificacion": "Oficial: mapa de miradores del Parque Nacional del Teide 2025",
+      "ubicacionDudosa": false,
+      "fuentes": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/",
+        "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8"
+      ],
+      "texto": {},
+      "audio": {}
     }
   ]
 };

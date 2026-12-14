@@ -6,14 +6,23 @@
 (function () {
   "use strict";
   const BASE = window.LARA_RUTA;
-  const VERSION_APP = "11 · 14-dic-2026";
+  const VERSION_APP = "12 · 14-dic-2026";
   const $ = (id) => document.getElementById(id);
   const CLAVE = "lara-guia:" + BASE.id;
   // Si Javier ha editado paradas en el iPad, se usa su versión guardada.
   let RUTA = (function () {
     try {
       const guardada = JSON.parse(localStorage.getItem(CLAVE + ":ruta"));
-      if (guardada && Array.isArray(guardada.paradas)) return Object.assign({}, BASE, { paradas: guardada.paradas });
+      if (guardada && Array.isArray(guardada.paradas)) {
+        // Mezcla: lo editado en el iPad manda, pero se añaden las paradas nuevas de la app
+        // (salvo las que Javier borró) y se quitan las que la app ha retirado.
+        const borradas = new Set(guardada.borradas || []);
+        const RETIRADAS = new Set(["p9-parque-nacional"]);
+        const paradas = guardada.paradas.filter((p) => !RETIRADAS.has(p.id) || (p.texto && Object.keys(p.texto).length));
+        const ids = new Set(paradas.map((p) => p.id));
+        BASE.paradas.forEach((p) => { if (!ids.has(p.id) && !borradas.has(p.id)) paradas.push(JSON.parse(JSON.stringify(p))); });
+        return Object.assign({}, BASE, { paradas, borradas: [...borradas] });
+      }
     } catch {}
     return JSON.parse(JSON.stringify(BASE));
   })();
@@ -86,8 +95,10 @@
     RUTA.paradas.filter((p) => p.coords).forEach((p) => {
       const [x, y] = proyectar(p.coords);
       const g = el("g", { "data-id": p.id, style: "cursor:pointer" }, capaParadas);
-      el("circle", { cx: x, cy: y, r: 18, class: "pt" }, g);
+      el("circle", { cx: x, cy: y, r: 18, class: "pt" + (p.ubicacionDudosa ? " dudosa" : "") }, g);
       el("text", { x, y, class: "pt-num" }, g).textContent = num(p);
+      // Con muchos puntos, solo se rotulan los que ya tienen texto para que el mapa se lea.
+      if (!textoDe(p).texto) return;
       const izquierda = x > 620;
       el("text", { x: izquierda ? x - 28 : x + 28, y: y + 8, class: "pt-txt", "text-anchor": izquierda ? "end" : "start" }, g).textContent = p.titulo;
       g.addEventListener("click", () => contarParada(p, "manual"));
@@ -130,7 +141,7 @@
         li.classList.toggle("contada", contada);
         li.classList.toggle("sonando", !!sonando);
         li.classList.toggle("pendiente", !tieneTexto);
-        let sub = !tieneTexto ? "Texto pendiente" : sonando ? "Sonando…" : contada ? "Contada" : p.automatica ? "Salta sola al llegar" : "Tócala para lanzarla";
+        let sub = !tieneTexto ? "Sin texto todavía" + (p.ubicacionDudosa ? " · 📍 ubicación por confirmar" : "") : sonando ? "Sonando…" : contada ? "Contada" : p.automatica ? "Salta sola al llegar" : "Tócala para lanzarla";
         const t = textoDe(p);
         if (tieneTexto && t.idioma !== estado.idioma) sub += " · sin traducir, se lee en español";
         if (estado.posicion && p.automatica) sub += " · a " + textoDistancia(distanciaM(estado.posicion, p.coords));
@@ -178,7 +189,7 @@
   function contarParada(p, origen) {
     const t = textoDe(p);
     if (!t.texto) {
-      aviso(p.titulo, "Esta parada aún no tiene texto aprobado.");
+      aviso(p.titulo, "Esta parada aún no tiene texto, así que Lara no dice nada aquí." + (p.nota ? " Nota para ti: " + p.nota : "") + (p.ubicacionDudosa ? " 📍 Ubicación por confirmar: ajústala con «Editar paradas»." : ""));
       return;
     }
     if (origen === "manual") {
@@ -509,7 +520,7 @@
 
   // ---------- Editor de paradas ----------
   function guardarRuta() {
-    guardar("ruta", JSON.stringify({ paradas: RUTA.paradas, editada: new Date().toISOString() }));
+    guardar("ruta", JSON.stringify({ paradas: RUTA.paradas, borradas: RUTA.borradas || [], editada: new Date().toISOString() }));
     redibujar();
   }
   function redibujar() { prepararMapa(); pintarLista(); pintarEditor(); mostrarSiguiente(); }
@@ -546,7 +557,7 @@
         <button class="mini-btn" data-a="editar">Editar</button>`;
       li.querySelector(".num").textContent = i;
       li.querySelector(".tit").textContent = p.titulo;
-      li.querySelector("small").textContent = ({ aprobado: "Aprobado", borrador: "Borrador", pendiente: "Texto pendiente" }[p.estado] || p.estado || "") + (p.coords ? "" : " · sin ubicación");
+      li.querySelector("small").textContent = ({ aprobado: "Aprobado", borrador: "Borrador", pendiente: "Texto pendiente" }[p.estado] || p.estado || "") + (p.coords ? (p.ubicacionDudosa ? " · 📍 ubicación por confirmar" : "") : " · 📍 sin ubicación: márcala");
       li.querySelector('[data-a="subir"]').disabled = i === 0;
       li.querySelector('[data-a="bajar"]').disabled = i === RUTA.paradas.length - 1;
       li.addEventListener("click", (e) => {
@@ -573,6 +584,13 @@
     $("f-estado").value = p.estado || "borrador";
     $("f-borrar").hidden = !!nueva;
     $("f-aviso").textContent = "";
+    const info = [];
+    if (p.nota) info.push("Nota: " + p.nota);
+    if (p.capitulo) info.push("Capítulo de la historia: " + p.capitulo);
+    if (p.tramo) info.push("Tramo: " + p.tramo + (p.lado && p.lado !== "por confirmar" ? " · lado: " + p.lado : ""));
+    if (p.verificacion) info.push((p.ubicacionDudosa ? "📍 " : "✓ ") + "Ubicación: " + p.verificacion);
+    $("f-info").textContent = info.join("\n");
+    $("f-info").hidden = !info.length;
     $("editor").close();
     $("ficha").showModal();
   }
@@ -589,6 +607,7 @@
     p.texto = p.texto || {};
     const txt = $("f-texto").value.trim();
     if (txt) p.texto[estado.idioma] = txt; else delete p.texto[estado.idioma];
+    if (coords && (!p.coords || coords.join() !== p.coords.join())) p.ubicacionDudosa = false;
     p.coords = coords;
     p.radio = parseInt($("f-radio").value, 10);
     p.automatica = auto;
@@ -650,6 +669,7 @@
     $("f-borrar").addEventListener("click", () => {
       if (!confirm(`¿Borrar la parada «${editando.titulo}»?`)) return;
       RUTA.paradas = RUTA.paradas.filter((q) => q !== editando);
+      RUTA.borradas = (RUTA.borradas || []).concat(editando.id);
       guardarRuta();
       $("ficha").close(); $("editor").showModal();
     });
