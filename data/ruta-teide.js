@@ -186,7 +186,7 @@ window.LARA_RUTA = {
       "id": "pino-alto",
       "titulo": "Mirador de Pino Alto",
       "lugar": "TF-21 baja",
-      "automatica": false,
+      "automatica": true,
       "coords": null,
       "radio": 150,
       "estado": "aprobado",
@@ -214,7 +214,7 @@ window.LARA_RUTA = {
       "id": "la-caldera",
       "titulo": "Aguamansa · Área recreativa La Caldera",
       "lugar": "TF-21 media",
-      "automatica": false,
+      "automatica": true,
       "coords": null,
       "radio": 300,
       "estado": "aprobado",
@@ -249,7 +249,7 @@ window.LARA_RUTA = {
         -16.5254
       ],
       "radio": 200,
-      "estado": "pendiente",
+      "estado": "aprobado",
       "nota": "Al borde del bosque de fayas y brezos, donde empieza el pinar canario. Vista central del valle y, muchos días, del mar de nubes.",
       "tramo": "TF-21 media",
       "carretera": "TF-21 km 19 (1.248 m)",
@@ -264,7 +264,39 @@ window.LARA_RUTA = {
         "https://queverentenerife.es/miradores-de-tenerife/",
         "https://es.wikipedia.org/wiki/TF-21"
       ],
-      "texto": {},
+      "texto": {
+        es: "Estamos en el Mirador de Mataznos. Aquí termina la ladera de fayas y brezos y empieza el reino del pino canario, un árbol que solo crece de forma natural en estas islas. Es un auténtico superviviente: tiene una corteza muy gruesa, y cuando un incendio le quema todas las hojas, al año siguiente vuelve a brotar. Lo hemos comprobado hace muy poco. En agosto de 2023, un gran incendio forestal quemó más de doce mil hectáreas de Tenerife y llegó hasta los montes de La Orotava. Y el pino canario ha vuelto a brotar con fuerza. Aun así, los científicos calculan que el bosque tardará entre treinta y cuarenta años en recuperarse del todo. Y si hoy hay mar de nubes, lo veréis ahí abajo, cubriendo el valle.",
+        // Traducción automática: pendiente de revisar por Javier.
+        en: "We're at the Mataznos viewpoint. Here the slope of faya and tree heath comes to an end, and the kingdom of the Canary Island pine begins, a tree that only grows naturally on these islands. It's a true survivor: it has very thick bark, and when a fire burns all its needles, it sprouts again the following year. We've seen that very recently. In August 2023, a huge forest fire burned more than twelve thousand hectares of Tenerife and reached the hills of La Orotava. And the Canary pine has sprouted back strongly. Even so, scientists estimate that the forest will take between thirty and forty years to recover completely. And if there's a sea of clouds today, you'll see it down there, covering the valley.",
+        // Traducción automática: pendiente de revisar por Javier.
+        de: "Wir sind am Aussichtspunkt Mataznos. Hier endet der Hang mit Gagelbäumen und Baumheide, und das Reich der Kanarischen Kiefer beginnt, eines Baumes, der von Natur aus nur auf diesen Inseln wächst. Sie ist eine echte Überlebenskünstlerin: Sie hat eine sehr dicke Rinde, und wenn ein Feuer alle ihre Nadeln verbrennt, treibt sie im nächsten Jahr wieder aus. Das haben wir erst vor kurzem erlebt. Im August 2023 verbrannte ein großer Waldbrand mehr als zwölftausend Hektar auf Teneriffa und erreichte die Berge von La Orotava. Und die Kanarische Kiefer hat kräftig wieder ausgetrieben. Trotzdem schätzen Wissenschaftler, dass sich der Wald erst in dreißig bis vierzig Jahren ganz erholt haben wird. Und wenn heute ein Wolkenmeer da ist, seht ihr es dort unten, wie es das Tal bedeckt."
+      },
+      "audio": {}
+    },
+    {
+      "id": "pinar-pinocheras",
+      "titulo": "El pinar y su gente",
+      "lugar": "TF-21 alta (pinar, entre Mataznos y El Portillo)",
+      "automatica": true,
+      "coords": null,
+      "radio": 300,
+      "estado": "aprobado",
+      "nota": "Punto nuevo (14-dic-2026): historia del pinar (tea, brea, talas, repoblación) y las pinocheras. Márcalo con el editor en el pinar, entre Mataznos y El Portillo.",
+      "tramo": "TF-21 alta",
+      "capitulo": "Medianías: el monte y su gente",
+      "prioridad": "principal",
+      "verificacion": "Sin coordenada: Javier la marca con el editor",
+      "ubicacionDudosa": true,
+      "fuentes": [
+        "Registro de fuentes: sección «El pinar y su gente»"
+      ],
+      "texto": {
+        es: "Todo este pinar que veis tiene mucha historia, y no siempre estuvo así. Desde la conquista, los montes de Tenerife lo dieron todo. La madera de tea, el corazón del pino, casi incorruptible, sostuvo los techos de casas e iglesias, los lagares del vino y los barcos. Con la resina se hacía brea para sellar las juntas de las naves, y en la isla quedan todavía casi doscientos hornos donde se fabricaba. También se taló para dar leña a los ingenios de azúcar, para hacer carbón y para abrir tierras de cultivo. Tanto, que en 1699 las autoridades de la isla prohibieron hacer brea, y a mediados del siglo veinte el monte estaba muy castigado. A partir de los años cuarenta se replantó árbol a árbol, ladera a ladera, y gran parte del pinar que veis hoy nació de aquellas repoblaciones. Del monte vivían además muchas familias. Las pinocheras, muchas veces mujeres y niñas desde los diez años, subían de madrugada a recoger la pinocha, la hoja seca del pino, y bajaban con sacos de cuarenta o cincuenta kilos al hombro. Servía de cama para el ganado, de abono para las viñas y para embalar plátanos y tomates. Por eso, para la gente de aquí, el monte no es solo un paisaje: es el que nos dio casa, trabajo y sustento. Por eso lo respetamos tanto, y os pedimos que nos ayudéis a cuidarlo.",
+        // Traducción automática: pendiente de revisar por Javier.
+        en: "All this pine forest you can see has a long history, and it wasn't always like this. Since the conquest, the forests of Tenerife gave everything. Tea wood, the heart of the pine, almost impossible to rot, held up the roofs of houses and churches, the wine presses and the ships. The resin was used to make pitch to seal the seams of ships, and there are still almost two hundred kilns on the island where it was made. Trees were also cut down to fuel the sugar mills, to make charcoal and to clear land for farming. So much so that in 1699 the island authorities banned making pitch, and by the middle of the twentieth century the forest was badly damaged. From the nineteen forties onwards it was replanted tree by tree, slope by slope, and much of the pine forest you see today grew from those replantings. Many families also made their living from the forest. The pinocheras, often women and girls from the age of ten, climbed up before dawn to gather pinocha, the dry pine needles, and came back down carrying sacks of forty or fifty kilos on their shoulders. It was used as bedding for livestock, as fertiliser for the vineyards and for packing bananas and tomatoes. That's why, for the people here, the forest isn't just a landscape: it's what gave us our homes, our work and our livelihood. That's why we respect it so much, and we ask you to help us look after it.",
+        // Traducción automática: pendiente de revisar por Javier.
+        de: "Dieser ganze Kiefernwald, den ihr seht, hat viel Geschichte, und er sah nicht immer so aus. Seit der Eroberung haben die Wälder Teneriffas alles gegeben. Das Teaholz, das Herz der Kiefer, fast unverwüstlich, trug die Dächer von Häusern und Kirchen, die Weinpressen und die Schiffe. Aus dem Harz machte man Teer, um die Fugen der Schiffe abzudichten, und auf der Insel gibt es noch fast zweihundert Öfen, in denen er hergestellt wurde. Man holzte auch ab, um Brennholz für die Zuckermühlen zu haben, um Holzkohle zu machen und um Ackerland zu gewinnen. So sehr, dass die Inselbehörden 1699 die Teerherstellung verboten, und Mitte des zwanzigsten Jahrhunderts war der Wald stark geschädigt. Ab den vierziger Jahren wurde er Baum für Baum, Hang für Hang wieder aufgeforstet, und ein großer Teil des Kiefernwalds, den ihr heute seht, ist aus diesen Aufforstungen entstanden. Außerdem lebten viele Familien vom Wald. Die Pinocheras, oft Frauen und Mädchen ab zehn Jahren, stiegen im Morgengrauen hinauf, um die Pinocha zu sammeln, die trockenen Kiefernnadeln, und kamen mit Säcken von vierzig oder fünfzig Kilo auf den Schultern wieder herunter. Sie dienten als Einstreu für das Vieh, als Dünger für die Weinberge und zum Verpacken von Bananen und Tomaten. Deshalb ist der Wald für die Menschen hier nicht nur eine Landschaft: Er hat uns Haus, Arbeit und Lebensunterhalt gegeben. Deshalb respektieren wir ihn so sehr, und wir bitten euch, uns zu helfen, ihn zu schützen."
+      },
       "audio": {}
     },
     {
@@ -326,7 +358,7 @@ window.LARA_RUTA = {
         -16.566258
       ],
       "radio": 300,
-      "estado": "pendiente",
+      "estado": "aprobado",
       "nota": "Entrada al Parque Nacional. Centro de Visitantes (abre a diario de 9:00 a 16:15) y Jardín Botánico Wolfredo Wildpret, con miradores al mar de nubes y a la cara este del Teide, Montaña Blanca y La Fortaleza.",
       "tramo": "Parque Nacional (entrada norte)",
       "carretera": "TF-21 km 32,5 (la TF-21 entra en el Parque hacia el km 31,5)",
@@ -340,7 +372,13 @@ window.LARA_RUTA = {
         "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8",
         "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/asomese-parque-nacional-teide_tcm30-68634.pdf"
       ],
-      "texto": {},
+      "texto": {
+        es: "Entramos en el Parque Nacional del Teide. Aquí, en El Portillo, hay un centro de visitantes y un jardín botánico con la mayoría de las plantas de la cumbre. Y delante tenéis al gran protagonista: el Teide, con tres mil setecientos quince metros, el pico más alto de España. Los guanches lo llamaban Echeyde, y para ellos era la morada de Guayota, el espíritu del mal. Cuenta la leyenda que Guayota raptó al Sol, Magec, y lo encerró dentro del volcán, hasta que Achamán, el dios del cielo, lo venció, liberó al Sol y tapó la boca del volcán con el último cono, el Pan de Azúcar, que es la punta que veis arriba. Curiosamente, la leyenda coincide con la última gran erupción del pico: en agosto de 1492, desde las carabelas de Colón vieron llamaradas en esta montaña. Cada verano, pastores de toda la isla se reunían aquí arriba con sus rebaños. El parque se creó en 1954, en 2007 la UNESCO lo declaró Patrimonio Mundial, y hoy es el parque nacional más visitado de España.",
+        // Traducción automática: pendiente de revisar por Javier.
+        en: "We're now entering Teide National Park. Here at El Portillo there's a visitor centre and a botanical garden with most of the plants of the summit. And in front of you is the star of the show: Teide, three thousand seven hundred and fifteen metres high, the highest peak in Spain. The Guanches called it Echeyde, and for them it was the home of Guayota, the spirit of evil. Legend has it that Guayota kidnapped the Sun, Magec, and locked it inside the volcano, until Achamán, the god of the sky, defeated him, freed the Sun and sealed the mouth of the volcano with the last cone, the Pan de Azúcar, the sugarloaf, which is the tip you can see up there. Curiously, the legend matches the peak's last great eruption: in August 1492, from Columbus's ships, sailors saw flames on this mountain. Every summer, shepherds from all over the island met up here with their flocks. The park was created in 1954, in 2007 UNESCO declared it a World Heritage Site, and today it is the most visited national park in Spain.",
+        // Traducción automática: pendiente de revisar por Javier.
+        de: "Wir fahren jetzt in den Teide-Nationalpark hinein. Hier in El Portillo gibt es ein Besucherzentrum und einen botanischen Garten mit den meisten Pflanzen des Hochgebirges. Und vor euch steht der große Star: der Teide, dreitausendsiebenhundertfünfzehn Meter hoch, der höchste Berg Spaniens. Die Guanchen nannten ihn Echeyde, und für sie war er die Wohnstätte von Guayota, dem Geist des Bösen. Der Legende nach entführte Guayota die Sonne, Magec, und sperrte sie im Vulkan ein, bis Achamán, der Gott des Himmels, ihn besiegte, die Sonne befreite und den Schlund des Vulkans mit dem letzten Kegel verschloss, dem Pan de Azúcar, dem Zuckerhut, der Spitze, die ihr dort oben seht. Interessanterweise passt die Legende zum letzten großen Ausbruch des Gipfels: Im August 1492 sahen Seeleute von den Schiffen des Kolumbus aus Flammen an diesem Berg. Jeden Sommer trafen sich hier oben Hirten aus der ganzen Insel mit ihren Herden. Der Park wurde 1954 gegründet, 2007 erklärte ihn die UNESCO zum Welterbe, und heute ist er der meistbesuchte Nationalpark Spaniens."
+      },
       "audio": {}
     },
     {

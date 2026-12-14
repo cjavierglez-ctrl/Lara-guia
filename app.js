@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const BASE = window.LARA_RUTA;
-  const VERSION_APP = "16 · 14-dic-2026";
+  const VERSION_APP = "17 · 14-dic-2026";
   const $ = (id) => document.getElementById(id);
   const CLAVE = "lara-guia:" + BASE.id;
   // Si Javier ha editado paradas en el iPad, se usa su versión guardada.
@@ -151,10 +151,10 @@
         li.classList.toggle("contada", contada);
         li.classList.toggle("sonando", !!sonando);
         li.classList.toggle("pendiente", !tieneTexto);
-        let sub = !tieneTexto ? "Sin texto todavía" + (p.ubicacionDudosa ? " · 📍 ubicación por confirmar" : "") : sonando ? "Sonando…" : contada ? "Contada" : p.automatica ? "Salta sola al llegar" : "Tócala para lanzarla";
+        let sub = !tieneTexto ? "Sin texto todavía" + (p.ubicacionDudosa ? " · 📍 ubicación por confirmar" : "") : sonando ? "Sonando…" : contada ? "Contada" : p.automatica ? (p.coords ? "Salta sola al llegar" : "📍 Falta ubicación: márcala y saltará sola") : "Tócala para lanzarla";
         const t = textoDe(p);
         if (tieneTexto && t.idioma !== estado.idioma) sub += " · sin traducir, se lee en español";
-        if (estado.posicion && p.automatica) sub += " · a " + textoDistancia(distanciaM(estado.posicion, p.coords));
+        if (estado.posicion && p.automatica && p.coords) sub += " · a " + textoDistancia(distanciaM(estado.posicion, p.coords));
         li.querySelector("small").textContent = sub;
       }
       const pt = capaParadas && capaParadas.querySelector(`g[data-id="${p.id}"] .pt`);
@@ -373,7 +373,7 @@
   function comprobarGeocercas() {
     if (!$("auto").checked) return;
     RUTA.paradas.forEach((p) => {
-      if (!p.automatica || estado.contadas.has(p.id) || !textoDe(p).texto) return;
+      if (!p.automatica || !p.coords || estado.contadas.has(p.id) || !textoDe(p).texto) return;
       if (distanciaM(estado.posicion, p.coords) <= p.radio) contarParada(p, "auto");
     });
   }
