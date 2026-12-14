@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const BASE = window.LARA_RUTA;
-  const VERSION_APP = "19 · 14-dic-2026";
+  const VERSION_APP = "20 · 14-dic-2026";
   const $ = (id) => document.getElementById(id);
   const CLAVE = "lara-guia:" + BASE.id;
   // Si Javier ha editado paradas en el iPad, se usa su versión guardada.

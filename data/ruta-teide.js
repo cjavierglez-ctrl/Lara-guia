@@ -331,7 +331,7 @@ window.LARA_RUTA = {
         -16.52554
       ],
       "radio": 200,
-      "estado": "pendiente",
+      "estado": "aprobado",
       "nota": "Dos miradores: uno con vistas al Teide y a La Palma, y otro con una formación volcánica con forma de rosa o margarita, a la que se llega por un paso bajo la carretera.",
       "tramo": "TF-21 alta",
       "carretera": "TF-21 km 22,5",
@@ -345,7 +345,13 @@ window.LARA_RUTA = {
         "https://queverentenerife.es/miradores-de-tenerife/",
         "https://es.wikipedia.org/wiki/TF-21"
       ],
-      "texto": {},
+      "texto": {
+        es: "Estamos en el Mirador de la Piedra de la Rosa, a casi mil quinientos metros. Desde aquí, en los días claros, se ven el Teide y, al fondo, la isla de La Palma. Pero la joya está al otro lado de la carretera, pasando por un pasadizo por debajo: la Margarita de Piedra. Son columnas de roca volcánica que se abren en círculo, como los pétalos de una flor. ¿Cómo se forma algo así? Hace unos treinta mil años, una colada de lava bajó encajada por un antiguo barranco. Al enfriarse desde fuera hacia dentro, la lava encogió y se fue rompiendo en columnas, todas apuntando hacia el centro, como los radios de una rueda. Con el tiempo, el agua de las lluvias excavó el barranco y dejó al aire este corte, como si alguien hubiera rebanado la colada para enseñarnos su interior. Es de esas cosas que, si no sabes que están ahí, pasas de largo sin verlas.",
+        // Traducción automática: pendiente de revisar por Javier.
+        en: "We're at the Piedra de la Rosa viewpoint, almost fifteen hundred metres up. From here, on clear days, you can see Teide and, in the distance, the island of La Palma. But the real gem is on the other side of the road, through a small underpass: the Stone Daisy, the Margarita de Piedra. It's a set of volcanic rock columns that open out in a circle, like the petals of a flower. How does something like this form? About thirty thousand years ago, a lava flow ran down an old ravine. As it cooled from the outside in, the lava shrank and cracked into columns, all pointing towards the centre, like the spokes of a wheel. Over time, rainwater carved out the ravine and exposed this cross-section, as if someone had sliced through the lava flow to show us what's inside. It's one of those things that, if you don't know it's there, you drive right past without seeing it.",
+        // Traducción automática: pendiente de revisar por Javier.
+        de: "Wir sind am Aussichtspunkt Piedra de la Rosa, auf fast fünfzehnhundert Metern. Von hier aus sieht man an klaren Tagen den Teide und in der Ferne die Insel La Palma. Aber das eigentliche Juwel liegt auf der anderen Straßenseite, durch eine kleine Unterführung: die Steinerne Margerite, die Margarita de Piedra. Das sind Säulen aus vulkanischem Gestein, die sich kreisförmig öffnen wie die Blütenblätter einer Blume. Wie entsteht so etwas? Vor etwa dreißigtausend Jahren floss ein Lavastrom durch eine alte Schlucht. Als die Lava von außen nach innen abkühlte, zog sie sich zusammen und zerbrach in Säulen, die alle zur Mitte zeigen, wie die Speichen eines Rades. Mit der Zeit hat das Regenwasser die Schlucht ausgewaschen und diesen Querschnitt freigelegt, als hätte jemand den Lavastrom aufgeschnitten, um uns sein Inneres zu zeigen. Es ist eines dieser Dinge, an denen man vorbeifährt, ohne sie zu sehen, wenn man nicht weiß, dass sie da sind."
+      },
       "audio": {}
     },
     {
@@ -705,7 +711,7 @@ window.LARA_RUTA = {
         -16.698286
       ],
       "radio": 300,
-      "estado": "pendiente",
+      "estado": "aprobado",
       "nota": "Bocas de la erupción de 1798 en la ladera de Pico Viejo, las «narices»: la última dentro del Parque y la más larga de la historia de Tenerife. Coladas negras y Pico Viejo de frente.",
       "tramo": "Parque Nacional (TF-38)",
       "carretera": "TF-38 km 3,2",
@@ -720,7 +726,13 @@ window.LARA_RUTA = {
         "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/asomese-parque-nacional-teide_tcm30-68634.pdf",
         "https://www.komoot.com/pt-pt/highlight/326074"
       ],
-      "texto": {},
+      "texto": {
+        es: "Hemos llegado al Mirador de las Narices del Teide. Delante tenéis Pico Viejo, el compañero del Teide, con un cráter de unos ochocientos metros de ancho. ¿Veis en su ladera esas bocas oscuras y esos ríos de lava negra? Son las Narices del Teide, y las abrió la erupción de 1798, la más larga que se recuerda en Tenerife. El 9 de junio de aquel año, tras un fuerte estampido, se abrió una grieta de más de un kilómetro, con más de diez bocas en fila, y estuvo echando lava unos tres meses: unos doce millones de metros cúbicos. Fue la última erupción dentro del Parque Nacional. Pero la isla no está dormida: la última erupción de Tenerife fue la del Chinyero, en 1909. Y desde este mirador, en los días claros, se ven además La Gomera, La Palma y El Hierro.",
+        // Traducción automática: pendiente de revisar por Javier.
+        en: "We've arrived at the Narices del Teide viewpoint, the Nostrils of Teide. In front of you is Pico Viejo, Teide's companion, with a crater about eight hundred metres wide. Can you see those dark vents and those rivers of black lava on its slope? Those are the Nostrils of Teide, and they were opened by the eruption of 1798, the longest ever recorded on Tenerife. On the ninth of June that year, after a loud bang, a fissure more than a kilometre long opened up, with more than ten vents in a row, and it kept pouring out lava for about three months: some twelve million cubic metres. It was the last eruption inside the National Park. But the island isn't asleep: the last eruption on Tenerife was Chinyero, in 1909. And from this viewpoint, on clear days, you can also see La Gomera, La Palma and El Hierro.",
+        // Traducción automática: pendiente de revisar por Javier.
+        de: "Wir sind am Aussichtspunkt Narices del Teide angekommen, den Nasenlöchern des Teide. Vor euch liegt der Pico Viejo, der Begleiter des Teide, mit einem Krater von etwa achthundert Metern Breite. Seht ihr an seinem Hang diese dunklen Schlote und diese Flüsse aus schwarzer Lava? Das sind die Nasenlöcher des Teide, und sie wurden durch den Ausbruch von 1798 geöffnet, den längsten, der auf Teneriffa bekannt ist. Am neunten Juni jenes Jahres öffnete sich nach einem lauten Knall eine Spalte von mehr als einem Kilometer, mit mehr als zehn Schloten in einer Reihe, und sie spuckte etwa drei Monate lang Lava: rund zwölf Millionen Kubikmeter. Es war der letzte Ausbruch innerhalb des Nationalparks. Aber die Insel schläft nicht: Der letzte Ausbruch auf Teneriffa war der des Chinyero im Jahr 1909. Und von diesem Aussichtspunkt aus sieht man an klaren Tagen außerdem La Gomera, La Palma und El Hierro."
+      },
       "audio": {}
     },
     {
@@ -989,6 +1001,25 @@ window.LARA_RUTA = {
         "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8"
       ],
       "texto": {},
+      "audio": {}
+    },
+    // Despedida: se lanza a mano al final, como la bienvenida.
+    {
+      "id": "despedida",
+      "titulo": "Despedida",
+      "lugar": "Al final del viaje",
+      "automatica": false,
+      "coords": null,
+      "radio": 0,
+      "estado": "aprobado",
+      "nota": "Se lanza a mano al terminar el recorrido, como la bienvenida.",
+      "texto": {
+        es: "Y con esto llegamos al final de nuestro recorrido. Desde la costa hasta casi tocar el cielo, hemos intentado contaros no solo lo que se ve, sino quiénes somos los canarios: un pueblo que ha vivido del mar y del monte, que ha emigrado y ha vuelto, y que ha aprendido a vivir al lado de un volcán. Gracias por acompañarnos. Javier y yo esperamos que os llevéis un pedacito de Tenerife en el corazón.",
+        // Traducción automática: pendiente de revisar por Javier.
+        en: "And with this, we come to the end of our trip. From the coast to almost touching the sky, we've tried to tell you not only about what you can see, but about who we Canary Islanders are: a people who have lived from the sea and the mountains, who have emigrated and come back, and who have learned to live beside a volcano. Thank you for coming with us. Javier and I hope you take a little piece of Tenerife home in your hearts.",
+        // Traducción automática: pendiente de revisar por Javier.
+        de: "Und damit sind wir am Ende unserer Fahrt angekommen. Von der Küste bis fast an den Himmel haben wir versucht, euch nicht nur zu erzählen, was man sieht, sondern auch, wer wir Kanarier sind: ein Volk, das vom Meer und vom Berg gelebt hat, das ausgewandert und zurückgekehrt ist und gelernt hat, neben einem Vulkan zu leben. Danke, dass ihr uns begleitet habt. Javier und ich hoffen, dass ihr ein kleines Stück Teneriffa im Herzen mitnehmt."
+      },
       "audio": {}
     }
   ]
