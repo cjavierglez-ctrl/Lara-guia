@@ -43,11 +43,12 @@
       <div class="ahora">
         <p class="etiqueta">Ahora</p>
         <h2 id="ahora-titulo">Listos para salir</h2>
-        <p id="ahora-texto" class="ahora-texto">Pulsa «Empezar ruta» para activar el GPS, y toca «Bienvenida» cuando quieras que Lara se presente.</p>
+        <p id="ahora-texto" class="ahora-texto">Pulsa «Empezar viaje», elige el viaje y Lara irá contando los puntos por donde paséis.</p>
       </div>
 
       <div class="controles">
-        <button id="btn-empezar" class="btn grande primario">▶ Empezar ruta</button>
+        <button id="btn-empezar" class="btn grande primario">▶ Empezar viaje</button>
+        <button id="btn-bienvenida" class="btn grande primario" hidden>👋 Bienvenida</button>
         <button id="btn-pausa" class="btn grande" hidden>⏸ Pausa</button>
         <button id="btn-parar" class="btn grande" hidden>⏹ Callar</button>
       </div>
@@ -56,6 +57,7 @@
         <input type="checkbox" id="auto" checked hidden>
         <button id="btn-auto" class="btn auto-btn" type="button">⏸ Pausar paradas automáticas</button>
         <button id="btn-editar" class="btn">✎ Editar paradas</button>
+        <button id="btn-terminar" class="btn" hidden>🏁 Terminar viaje</button>
       </div>
 
       <p class="etiqueta">Paradas · toca una para contarla a mano</p>
@@ -64,6 +66,16 @@
     </section>
   </main>
 
+
+  <dialog id="viaje" class="dlg">
+    <div class="dlg-cab"><h2>¿Qué viaje empezamos?</h2><button id="viaje-cerrar" class="btn">Cancelar</button></div>
+    <p class="mini">Lara contará los puntos por donde paséis, vayáis por donde vayáis, y no repetirá ninguno en el mismo viaje.</p>
+    <div id="viaje-rutas" class="viaje-rutas"></div>
+    <div id="viaje-seguir-caja" hidden>
+      <p class="mini" id="viaje-seguir-info"></p>
+      <button id="viaje-seguir" class="btn">↪ Seguir con el viaje de antes</button>
+    </div>
+  </dialog>
 
   <dialog id="config" class="dlg">
     <div class="dlg-cab"><h2>⚙ Configuración</h2><button id="cfg-cerrar" class="btn primario">Listo</button></div>
@@ -108,7 +120,7 @@
       <li>Toca <b>Privacidad y seguridad</b> → <b>Localización</b>. Comprueba que <b>Localización</b> está activada (verde).</li>
       <li>En esa misma lista, baja y toca <b>Sitios web de Safari</b>.</li>
       <li>Elige <b>Al usar la app</b> (o «Preguntar la próxima vez») y activa <b>Ubicación exacta</b>.</li>
-      <li>Vuelve a Lara Guía, toca <b>▶ Empezar ruta</b> y, si sale el aviso, toca <b>Permitir</b>.</li>
+      <li>Vuelve a Lara Guía, toca <b>▶ Empezar viaje</b> y, si sale el aviso, toca <b>Permitir</b>.</li>
     </ol>
     <p class="mini">Si aun así no va: cierra Lara Guía del todo (desliza hacia arriba desde abajo y quítala) y ábrela otra vez.</p>
   </dialog>

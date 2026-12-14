@@ -5,7 +5,14 @@
 // OJO: las coordenadas son aproximadas y hay que confirmarlas en la prueba real.
 window.LARA_RUTA = {
   id: "puerto-teide",
-  nombre: "Puerto de la Cruz → Parque Nacional del Teide",
+  nombre: "Tenerife norte",
+  // Modelo híbrido (aprobado por Javier, 14-dic-2026): un solo mapa de puntos para toda la isla,
+  // que saltan por cercanía vaya por donde vaya el taxi. Una «ruta» es solo un nombre y un saludo
+  // (una parada manual con saludo: true) que se elige al empezar el viaje.
+  rutas: [
+    { id: "teide", nombre: "Excursión al Teide", bienvenida: "p0-bienvenida" },
+    { id: "libre", nombre: "Viaje libre (sin saludo)", bienvenida: null }
+  ],
   idiomas: {
     es: "Español",
     en: "English",
@@ -55,6 +62,8 @@ window.LARA_RUTA = {
       titulo: "Bienvenida",
       lugar: "Puerto de la Cruz",
       // La bienvenida no salta por GPS: Javier la lanza a mano, porque no siempre sale del mismo sitio.
+      // saludo: solo aparece en la lista cuando su ruta es la elegida.
+      saludo: true,
       automatica: false,
       coords: null,
       radio: 0,

@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const BASE = window.LARA_RUTA;
-  const VERSION_APP = "15 · 14-dic-2026";
+  const VERSION_APP = "16 · 14-dic-2026";
   const $ = (id) => document.getElementById(id);
   const CLAVE = "lara-guia:" + BASE.id;
   // Si Javier ha editado paradas en el iPad, se usa su versión guardada.
@@ -22,6 +22,7 @@
         // Si una parada guardada sigue sin texto y la app ya trae texto nuevo, se coge el de la app.
         paradas.forEach((p) => {
           const b = BASE.paradas.find((q) => q.id === p.id);
+          if (b && b.saludo) p.saludo = true;
           if (b && b.texto && Object.keys(b.texto).length && !(p.texto && Object.keys(p.texto).length)) {
             p.texto = JSON.parse(JSON.stringify(b.texto)); p.estado = b.estado;
           }
@@ -40,6 +41,7 @@
     vozNombre: leer("voz", ""),
     velocidad: parseFloat(leer("velocidad", "0.95")),
     tonoVoz: parseFloat(leer("tono-voz", "1")),
+    rutaId: leer("ruta-elegida", ""),
     contadas: new Set(JSON.parse(leer("contadas", "[]"))),
     cola: [],
     sonando: null,
@@ -126,6 +128,7 @@
     const ol = $("lista-paradas");
     ol.innerHTML = "";
     RUTA.paradas.forEach((p) => {
+      if (p.saludo && !(rutaElegida() && rutaElegida().bienvenida === p.id)) return;
       const li = document.createElement("li");
       li.dataset.id = p.id;
       const b = document.createElement("button");
@@ -313,6 +316,9 @@
     $("btn-parar").hidden = !estado.sonando;
     $("btn-pausa").textContent = estado.pausado ? "▶ Seguir" : "⏸ Pausa";
     $("btn-empezar").hidden = estado.activa;
+    $("btn-terminar").hidden = !estado.activa;
+    const r = rutaElegida();
+    $("btn-bienvenida").hidden = !(estado.activa && r && r.bienvenida && !estado.contadas.has(r.bienvenida) && !estado.sonando);
   }
 
   function pintarAuto() {
@@ -343,7 +349,7 @@
     try {
       if (navigator.permissions) {
         const r = await navigator.permissions.query({ name: "geolocation" });
-        t += " · Permiso: " + ({ granted: "concedido", denied: "denegado", prompt: "lo pedirá al tocar «Empezar ruta»" }[r.state] || r.state);
+        t += " · Permiso: " + ({ granted: "concedido", denied: "denegado", prompt: "lo pedirá al tocar «Empezar viaje»" }[r.state] || r.state);
       }
     } catch {}
     $("cfg-gps").textContent = t;
@@ -423,6 +429,55 @@
   }
 
   // ---------- Arranque ----------
+  // ---------- Viajes (modelo híbrido) ----------
+  function rutasDisponibles() {
+    return (RUTA.rutas && RUTA.rutas.length) ? RUTA.rutas : [{ id: "libre", nombre: "Viaje libre", bienvenida: null }];
+  }
+  function rutaElegida() { return rutasDisponibles().find((r) => r.id === estado.rutaId) || null; }
+  function pintarNombreRuta() {
+    const r = rutaElegida();
+    $("nombre-ruta").textContent = r && estado.activa ? r.nombre : RUTA.nombre;
+  }
+  function abrirViaje() {
+    const caja = $("viaje-rutas");
+    caja.innerHTML = "";
+    rutasDisponibles().forEach((r) => {
+      const b = document.createElement("button");
+      b.className = "btn grande" + (r.bienvenida ? " primario" : "");
+      b.textContent = (r.bienvenida ? "▶ " : "🚕 ") + r.nombre;
+      b.addEventListener("click", () => { $("viaje").close(); nuevoViaje(r); });
+      caja.appendChild(b);
+    });
+    // Si se cerró la app a mitad de un viaje (menos de 12 h), se puede seguir sin repetir puntos.
+    const inicio = parseInt(leer("viaje-inicio", "0"), 10);
+    const seguir = estado.contadas.size > 0 && rutaElegida() && Date.now() - inicio < 12 * 3600 * 1000;
+    $("viaje-seguir-caja").hidden = !seguir;
+    if (seguir) $("viaje-seguir-info").textContent = `Hay un viaje a medias (${rutaElegida().nombre}, empezado a las ${new Date(inicio).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}, ${estado.contadas.size} puntos ya contados).`;
+    $("viaje").showModal();
+  }
+  function nuevoViaje(r) {
+    estado.rutaId = r.id; guardar("ruta-elegida", r.id);
+    guardar("viaje-inicio", String(Date.now()));
+    estado.contadas.clear(); guardarContadas(); estado.cola = []; callar();
+    pintarLista();
+    empezar();
+    aviso(r.nombre, r.bienvenida
+      ? "Viaje en marcha y GPS activado. Toca «👋 Bienvenida» cuando los clientes estén listos. Luego Lara irá contando los puntos por donde paséis."
+      : "Viaje en marcha y GPS activado. Lara irá contando los puntos por donde paséis.");
+  }
+  function terminarViaje() {
+    if (!confirm("¿Terminar este viaje? Lara se callará y el GPS se apagará.")) return;
+    estado.cola = []; callar();
+    if (estado.watchId != null && "geolocation" in navigator) navigator.geolocation.clearWatch(estado.watchId);
+    estado.watchId = null;
+    if (estado.simulador) simular();
+    estado.activa = false;
+    guardar("viaje-inicio", "0");
+    chip("estado-gps", "GPS: toca «Empezar viaje»", "");
+    pintarNombreRuta(); mostrarBotones();
+    aviso("Viaje terminado", "Cuando suban los siguientes clientes, toca «Empezar viaje».");
+  }
+
   async function empezar() {
     estado.activa = true;
     mostrarBotones();
@@ -431,7 +486,9 @@
     try { ctxAudio = ctxAudio || new (window.AudioContext || window.webkitAudioContext)(); ctxAudio.resume(); } catch {}
     pedirPantallaEncendida();
     arrancarGPS();
-    aviso("Ruta en marcha", "GPS activado. Toca «Bienvenida» cuando quieras que Lara se presente.");
+    if (!rutaElegida()) { estado.rutaId = rutasDisponibles()[0].id; guardar("ruta-elegida", estado.rutaId); pintarLista(); }
+    pintarNombreRuta();
+    aviso("Viaje en marcha", "GPS activado. Lara irá contando los puntos por donde paséis.");
   }
   async function pedirPantallaEncendida() {
     try { if ("wakeLock" in navigator) estado.wakeLock = await navigator.wakeLock.request("screen"); } catch {}
@@ -446,7 +503,7 @@
   function red() { navigator.onLine ? chip("estado-red", "Con cobertura", "ok") : chip("estado-red", "Sin cobertura", ""); }
 
   function iniciar() {
-    $("nombre-ruta").textContent = RUTA.nombre;
+    pintarNombreRuta();
     const selIdioma = $("idioma");
     Object.entries(RUTA.idiomas).forEach(([k, v]) => {
       const o = document.createElement("option");
@@ -488,16 +545,20 @@
     $("btn-auto").addEventListener("click", cambiarAuto);
     pintarAuto();
     $("info-version").textContent = "Versión " + VERSION_APP;
-    chip("estado-gps", "GPS: toca «Empezar ruta»", "");
+    chip("estado-gps", "GPS: toca «Empezar viaje»", "");
     $("cortes").checked = leer("cortes", "1") === "1";
     $("cortes").addEventListener("change", (e) => guardar("cortes", e.target.checked ? "1" : "0"));
-    $("btn-empezar").addEventListener("click", empezar);
+    $("btn-empezar").addEventListener("click", abrirViaje);
+    $("viaje-cerrar").addEventListener("click", () => $("viaje").close());
+    $("viaje-seguir").addEventListener("click", () => { $("viaje").close(); empezar(); aviso(rutaElegida().nombre, "Seguimos con el viaje. Lara no repetirá los puntos que ya ha contado."); });
+    $("btn-terminar").addEventListener("click", terminarViaje);
+    $("btn-bienvenida").addEventListener("click", () => { const r = rutaElegida(); const p = r && RUTA.paradas.find((q) => q.id === r.bienvenida); if (p) contarParada(p, "manual"); });
     $("btn-pausa").addEventListener("click", pausarReanudar);
     $("btn-parar").addEventListener("click", () => { estado.cola = []; callar(); });
     $("btn-simular").addEventListener("click", simular);
     $("btn-reiniciar").addEventListener("click", () => {
       estado.contadas.clear(); guardarContadas(); estado.cola = []; callar();
-      aviso("Listos para salir", "Paradas reiniciadas. Lara volverá a contarlas todas.");
+      aviso("Listos para salir", "Puntos reiniciados. Lara volverá a contarlos todos en este viaje.");
       pintarEstadoParadas(); mostrarSiguiente();
     });
     window.addEventListener("online", red);
