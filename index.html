@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lara Guía</title>
+  <meta name="theme-color" content="#0e1a24">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lara Guía">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <img src="icons/icon-192.png" alt="" class="logo">
+      <div>
+        <h1>Lara Gu<span class="ia">IA</span></h1>
+        <p id="nombre-ruta" class="sub"></p>
+      </div>
+    </div>
+    <div class="estados">
+      <span id="estado-gps" class="chip">GPS: apagado</span>
+      <span id="estado-red" class="chip">—</span>
+      <label class="chip selector">Idioma
+        <select id="idioma"></select>
+      </label>
+    </div>
+  </header>
+
+  <main class="cuerpo">
+    <section class="mapa-caja">
+      <svg id="mapa" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-label="Mapa de la ruta"></svg>
+      <p class="nota-mapa">Trazado aproximado · <span id="dist-siguiente"></span></p>
+    </section>
+
+    <section class="panel">
+      <div class="ahora">
+        <p class="etiqueta">Ahora</p>
+        <h2 id="ahora-titulo">Listos para salir</h2>
+        <p id="ahora-texto" class="ahora-texto">Pulsa «Empezar ruta» para activar el GPS, y toca «Bienvenida» cuando quieras que Lara se presente.</p>
+      </div>
+
+      <div class="controles">
+        <button id="btn-empezar" class="btn grande primario">▶ Empezar ruta</button>
+        <button id="btn-pausa" class="btn grande" hidden>⏸ Pausa</button>
+        <button id="btn-parar" class="btn grande" hidden>⏹ Callar</button>
+      </div>
+
+      <div class="modo">
+        <label class="interruptor"><input type="checkbox" id="auto" checked> Automático al llegar</label>
+        <button id="btn-editar" class="btn">✎ Editar paradas</button>
+      </div>
+
+      <p class="etiqueta">Paradas · toca una para contarla a mano</p>
+      <ol id="lista-paradas" class="paradas"></ol>
+
+      <details class="ajustes">
+        <summary>Ajustes y prueba</summary>
+        <div class="ajustes-dentro">
+          <label>Voz <select id="voz"></select></label>
+          <label class="interruptor"><input type="checkbox" id="cortes" checked> Tono y frase cortés antes de cada parada automática</label>
+          <label>Velocidad <input type="range" id="velocidad" min="0.7" max="1.2" step="0.05" value="0.95"></label>
+          <button id="btn-simular" class="btn">🚕 Simular el recorrido (sin moverse)</button>
+          <button id="btn-reiniciar" class="btn">↺ Reiniciar paradas contadas</button>
+          <p class="mini" id="info-offline">Comprobando descarga para usar sin cobertura…</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+
+  <dialog id="editor" class="dlg">
+    <div class="dlg-cab"><h2>Editar paradas</h2><button id="ed-cerrar" class="btn">Cerrar</button></div>
+    <p class="mini">Usa ↑ ↓ para cambiar el orden. Los cambios se guardan en este iPad.</p>
+    <ol id="ed-lista" class="ed-lista"></ol>
+    <div class="ed-acciones">
+      <button id="ed-aqui" class="btn primario">📍 Nueva parada aquí (donde estoy)</button>
+      <button id="ed-nueva" class="btn">+ Nueva parada</button>
+    </div>
+    <details class="ajustes">
+      <summary>Copia de seguridad</summary>
+      <div class="ajustes-dentro">
+        <button id="ed-copia" class="btn">⬇ Descargar copia de las paradas</button>
+        <label class="btn">⬆ Cargar una copia<input type="file" id="ed-importar" accept=".json,application/json" hidden></label>
+        <button id="ed-original" class="btn">↺ Volver a las paradas originales</button>
+        <p class="mini">Descarga una copia de vez en cuando y mándamela: así guardo tus cambios en la app para siempre.</p>
+      </div>
+    </details>
+  </dialog>
+
+  <dialog id="ficha" class="dlg">
+    <div class="dlg-cab"><h2>Parada</h2></div>
+    <label class="campo">Nombre<input id="f-titulo" type="text" placeholder="Ej.: Jardín Botánico"></label>
+    <label class="campo"><span>Texto que dice Lara (<b id="f-idioma"></b>)</span><textarea id="f-texto" rows="8"></textarea></label>
+    <label class="campo">Ubicación
+      <input id="f-coords" type="text" placeholder="Pega las coordenadas de Google Maps">
+    </label>
+    <div class="fila">
+      <button id="f-gps" class="btn" type="button">📍 Donde estoy</button>
+      <button id="f-mapa" class="btn" type="button">🗺 Elegir en el mapa</button>
+    </div>
+    <div class="fila">
+      <label class="campo">Avisar a
+        <select id="f-radio">
+          <option value="100">100 m</option><option value="150">150 m</option><option value="200">200 m</option><option value="300">300 m</option>
+          <option value="400">400 m</option><option value="500">500 m</option><option value="800">800 m</option><option value="1000">1 km</option>
+        </select>
+      </label>
+      <label class="campo">Estado
+        <select id="f-estado"><option value="borrador">Borrador</option><option value="aprobado">Aprobado</option><option value="pendiente">Pendiente</option></select>
+      </label>
+    </div>
+    <label class="interruptor"><input type="checkbox" id="f-auto"> Salta sola al llegar</label>
+    <p id="f-aviso" class="aviso"></p>
+    <div class="fila">
+      <button id="f-borrar" class="btn peligro" type="button">Borrar</button>
+      <span style="flex:1"></span>
+      <button id="f-cancelar" class="btn" type="button">Cancelar</button>
+      <button id="f-guardar" class="btn primario" type="button">Guardar</button>
+    </div>
+  </dialog>
+  <script src="data/ruta-teide.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
