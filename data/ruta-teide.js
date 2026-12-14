@@ -417,7 +417,7 @@ window.LARA_RUTA = {
         -16.588747
       ],
       "radio": 250,
-      "estado": "pendiente",
+      "estado": "aprobado",
       "nota": "Antigua explotación a cielo abierto de piedra pómez, de paisaje casi lunar. A un lado, las lavas de Montaña Rajada; al otro, el circo de Las Cañadas.",
       "tramo": "Parque Nacional",
       "carretera": "TF-21 km 38,5 (miradores a ambos lados)",
@@ -431,7 +431,13 @@ window.LARA_RUTA = {
         "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8",
         "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/asomese-parque-nacional-teide_tcm30-68634.pdf"
       ],
-      "texto": {},
+      "texto": {
+        es: "Estamos pasando por las Minas de San José. Este paisaje claro, casi lunar, no es del todo natural: aquí se sacaba piedra pómez a cielo abierto. La piedra pómez es una roca volcánica que nace en las erupciones más explosivas: la lava sale tan cargada de gas que, al enfriarse de golpe, queda llena de agujeritos, como una esponja de piedra. Por eso pesa tan poco que muchas veces flota en el agua. Se ha usado para hacer cemento, bloques y hormigón ligero para la construcción, en la agricultura y la jardinería, para filtrar el agua, y molida, en jabones y pastas de dientes. Seguro que alguna vez habéis usado una para la piel de los pies, y con ella también se desgastan los vaqueros para que parezcan usados. Pero no solo se sacaba pómez: durante siglos, Las Cañadas fueron un lugar de trabajo. Los neveros subían a por nieve y hielo y lo bajaban a la costa en grandes cestos, con sal para que aguantara; los arrieros cruzaban con sus mulas por el Camino de Chasna, entre el norte y el sur de la isla; y en primavera se subían las colmenas, algo que todavía se hace hoy. Con el Parque Nacional todo cambió: el pastoreo se prohibió en 1954, y la extracción de pómez y arena, en 1981. Solo sigue viva una costumbre: de aquí arriba se bajan tierras de colores para las famosas alfombras del Corpus de La Orotava.",
+        // Traducción automática: pendiente de revisar por Javier.
+        en: "We're passing the Minas de San José, the San José mines. This pale, almost lunar landscape isn't entirely natural: pumice stone was quarried here in the open air. Pumice is a volcanic rock born in the most explosive eruptions: the lava comes out so full of gas that, when it cools suddenly, it is left full of tiny holes, like a stone sponge. That's why it is so light that it often floats on water. It has been used to make cement, blocks and lightweight concrete for building, in farming and gardening, to filter water and, ground up, in soaps and toothpastes. I'm sure you've used one at some point for the skin on your feet, and it's also used to wear down jeans so they look old. But it wasn't only pumice: for centuries, Las Cañadas were a place of work. The snow gatherers came up for snow and ice and carried it down to the coast in big baskets, with salt to make it last; muleteers crossed with their mules along the Camino de Chasna, between the north and south of the island; and in spring the beehives were brought up, something that is still done today. With the National Park everything changed: grazing was banned in 1954, and the extraction of pumice and sand in 1981. Only one custom lives on: coloured earth is still taken down from up here for the famous Corpus Christi carpets of La Orotava.",
+        // Traducción automática: pendiente de revisar por Javier.
+        de: "Wir kommen an den Minas de San José vorbei, den Minen von San José. Diese helle, fast mondartige Landschaft ist nicht ganz natürlich: Hier wurde im Tagebau Bimsstein abgebaut. Bimsstein ist ein vulkanisches Gestein, das bei den explosivsten Ausbrüchen entsteht: Die Lava kommt so voller Gas heraus, dass sie beim plötzlichen Abkühlen voller winziger Löcher bleibt, wie ein Schwamm aus Stein. Deshalb ist er so leicht, dass er oft auf dem Wasser schwimmt. Man hat ihn für Zement, Bausteine und Leichtbeton verwendet, in der Landwirtschaft und im Gartenbau, zum Filtern von Wasser und, gemahlen, in Seifen und Zahnpasta. Bestimmt habt ihr schon einmal einen für die Haut an den Füßen benutzt, und damit werden auch Jeans abgerieben, damit sie getragen aussehen. Aber nicht nur Bims wurde abgebaut: Jahrhundertelang waren Las Cañadas ein Arbeitsort. Die Schneesammler stiegen hinauf, um Schnee und Eis zu holen, und trugen es in großen Körben, mit Salz, damit es hielt, zur Küste hinunter; Maultiertreiber zogen mit ihren Tieren über den Camino de Chasna zwischen dem Norden und dem Süden der Insel; und im Frühling brachte man die Bienenstöcke herauf, was man bis heute tut. Mit dem Nationalpark änderte sich alles: Die Weidewirtschaft wurde 1954 verboten, der Abbau von Bims und Sand 1981. Nur ein Brauch lebt weiter: Von hier oben holt man farbige Erde für die berühmten Fronleichnamsteppiche von La Orotava."
+      },
       "audio": {}
     },
     {
@@ -471,7 +477,7 @@ window.LARA_RUTA = {
         -16.62575
       ],
       "radio": 250,
-      "estado": "pendiente",
+      "estado": "aprobado",
       "nota": "Estación base del teleférico, que sube a La Rambleta (3.555 m). Vista de Las Cañadas, de la pared de la caldera y de la fuerte pendiente del Teide.",
       "tramo": "Parque Nacional",
       "carretera": "Acceso desde la TF-21 km 42,8",
@@ -485,7 +491,13 @@ window.LARA_RUTA = {
         "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8",
         "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/asomese-parque-nacional-teide_tcm30-68634.pdf"
       ],
-      "texto": {},
+      "texto": {
+        es: "Aquí está la estación base del teleférico del Teide. Se inauguró en el verano de 1971, y en casi dos kilómetros y medio de cable sube unos mil doscientos metros, hasta los tres mil quinientos cincuenta y cinco, casi en el punto más alto de España. Arriba, en La Rambleta, en los días claros se ve toda la caldera y, a lo lejos, otras islas como Gran Canaria. Un consejo importante: el billete del teleférico no da permiso para subir al pico. Para llegar hasta el cráter por el último tramo, el sendero Telesforo Bravo, hace falta un permiso del Parque Nacional, que se pide por internet, y conviene hacerlo con tiempo. El sendero lleva el nombre de Telesforo Bravo, el gran geólogo canario que explicó cómo se formó todo este paisaje.",
+        // Traducción automática: pendiente de revisar por Javier.
+        en: "Here is the base station of the Teide cable car. It opened in the summer of 1971, and along almost two and a half kilometres of cable it climbs about twelve hundred metres, up to three thousand five hundred and fifty-five, almost at the highest point in Spain. At the top, at La Rambleta, on clear days you can see the whole caldera and, in the distance, other islands such as Gran Canaria. An important tip: the cable car ticket does not give you permission to climb to the peak. To reach the crater along the last stretch, the Telesforo Bravo trail, you need a permit from the National Park, which you apply for online, and it's best to do it well in advance. The trail is named after Telesforo Bravo, the great Canarian geologist who explained how this whole landscape was formed.",
+        // Traducción automática: pendiente de revisar por Javier.
+        de: "Hier ist die Talstation der Teide-Seilbahn. Sie wurde im Sommer 1971 eröffnet und überwindet auf fast zweieinhalb Kilometern Seil rund zwölfhundert Höhenmeter, bis auf dreitausendfünfhundertfünfundfünfzig Meter, fast am höchsten Punkt Spaniens. Oben, in La Rambleta, sieht man an klaren Tagen die ganze Caldera und in der Ferne andere Inseln wie Gran Canaria. Ein wichtiger Tipp: Das Seilbahnticket berechtigt nicht zum Aufstieg auf den Gipfel. Um auf dem letzten Stück, dem Telesforo-Bravo-Weg, bis zum Krater zu gelangen, braucht man eine Genehmigung des Nationalparks, die man im Internet beantragt, am besten rechtzeitig. Der Weg trägt den Namen von Telesforo Bravo, dem großen kanarischen Geologen, der erklärt hat, wie diese ganze Landschaft entstanden ist."
+      },
       "audio": {}
     },
     {
@@ -552,7 +564,7 @@ window.LARA_RUTA = {
         -16.630996
       ],
       "radio": 250,
-      "estado": "pendiente",
+      "estado": "aprobado",
       "nota": "El mirador más visitado del Parque: Roques de García, el llano de Ucanca, la pared de la caldera y el Teide con Pico Viejo detrás.",
       "tramo": "Parque Nacional",
       "carretera": "TF-21 km 46,5",
@@ -566,7 +578,13 @@ window.LARA_RUTA = {
         "https://www.google.com/maps/d/viewer?mid=1FEWwvrffEx3fylL1xE8xnDnKmLS42z8",
         "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/asomese-parque-nacional-teide_tcm30-68634.pdf"
       ],
-      "texto": {},
+      "texto": {
+        es: "Estamos en los Roques de García, el mirador más visitado del Parque Nacional. Esas rocas de formas tan raras son lo que queda de un volcán mucho más antiguo que el Teide. Hace cientos de miles de años, una parte enorme de aquel volcán se deslizó hacia el norte, y dejó este gran hueco que llamamos la caldera de Las Cañadas, de unos dieciséis kilómetros de diámetro. Fue el mismo deslizamiento que abrió el valle de La Orotava. Los roques resistieron, y el hielo, el agua y el viento los han ido tallando hasta dejarlos así. El más famoso es el Roque Cinchado, el que parece más estrecho por abajo que por arriba, todo un símbolo del parque. La gran llanura amarilla es el llano de Ucanca, la cañada más grande del parque, donde en invierno a veces se forman pequeñas lagunas. Y al fondo, el Teide y, a su lado, Pico Viejo, que en realidad forman un mismo volcán.",
+        // Traducción automática: pendiente de revisar por Javier.
+        en: "We're at the Roques de García, the most visited viewpoint in the National Park. Those strangely shaped rocks are what's left of a volcano much older than Teide. Hundreds of thousands of years ago, a huge part of that volcano slid away to the north, leaving this great hollow we call the Las Cañadas caldera, about sixteen kilometres across. It was the same landslide that opened up the Orotava Valley. The rocks held out, and ice, water and wind have been carving them ever since, leaving them like this. The most famous is the Roque Cinchado, the one that looks narrower at the bottom than at the top, a true symbol of the park. The great yellow plain is the Llano de Ucanca, the largest plain in the park, where small lagoons sometimes form in winter. And in the background, Teide and, beside it, Pico Viejo, which are in fact one and the same volcano.",
+        // Traducción automática: pendiente de revisar por Javier.
+        de: "Wir sind an den Roques de García, dem meistbesuchten Aussichtspunkt des Nationalparks. Diese seltsam geformten Felsen sind die Überreste eines Vulkans, der viel älter ist als der Teide. Vor Hunderttausenden von Jahren rutschte ein riesiger Teil dieses Vulkans nach Norden ab und hinterließ diese große Senke, die wir die Caldera de Las Cañadas nennen, mit etwa sechzehn Kilometern Durchmesser. Es war derselbe Erdrutsch, der das Orotava-Tal geöffnet hat. Die Felsen hielten stand, und Eis, Wasser und Wind haben sie seitdem so geformt. Der berühmteste ist der Roque Cinchado, der unten schmaler aussieht als oben, ein echtes Symbol des Parks. Die große gelbe Ebene ist der Llano de Ucanca, die größte Ebene des Parks, wo sich im Winter manchmal kleine Lagunen bilden. Und im Hintergrund der Teide und daneben der Pico Viejo, die eigentlich ein und derselbe Vulkan sind."
+      },
       "audio": {}
     },
     {
