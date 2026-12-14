@@ -4,5 +4,7 @@
 // añade aquí una línea con su archivo y su título, y sube VERSION en sw.js.
 self.LARA_MUSICA = [
   { archivo: "musica/roca-negra-y-mar.mp3", titulo: "Roca negra y mar" },
-  { archivo: "musica/himno-de-la-ladera-volcanica.mp3", titulo: "Hymn of the Volcanic Slope" }
+  { archivo: "musica/himno-de-la-ladera-volcanica.mp3", titulo: "Hymn of the Volcanic Slope" },
+  { archivo: "musica/agujas-en-la-niebla.mp3", titulo: "Needles in the Highland Mist" },
+  { archivo: "musica/sal-y-pino.mp3", titulo: "Salt and Pine" }
 ];
