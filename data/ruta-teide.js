@@ -180,7 +180,7 @@ window.LARA_RUTA = {
       "automatica": false,
       "coords": null,
       "radio": 150,
-      "estado": "pendiente",
+      "estado": "aprobado",
       "nota": "Pequeño mirador sobre el valle, poco concurrido.",
       "tramo": "TF-21 baja",
       "carretera": "TF-21 km 5, desvío a La Florida (575 m)",
@@ -192,7 +192,13 @@ window.LARA_RUTA = {
       "fuentes": [
         "https://www.laorotava.es/turismo/en/viewpoint-route/"
       ],
-      "texto": {},
+      "texto": {
+        es: "Estamos en las medianías, la franja de montaña que queda entre la costa y el bosque, más o menos entre los quinientos y los mil doscientos metros. Fijaos en las huertas pequeñas, en pendiente, donde siempre se han sembrado papas, millo y algo de viña. Durante siglos aquí vivieron familias campesinas con muy poca tierra, y cuando llegaba una crisis, a muchos solo les quedaba una salida: emigrar. A finales del siglo diecinueve, cuando los tintes artificiales hundieron el negocio de la cochinilla, se fueron a Cuba, donde un jornal valía muchas veces más que aquí. En aquellos años, cuatro de cada cinco emigrantes que salían de Canarias iban a Cuba. Después, con el hambre de la posguerra, el destino fue Venezuela. Entre 1948 y 1951, miles de canarios cruzaron el Atlántico a escondidas, en veleros como el Telémaco, que llegó con ciento setenta y una personas a bordo. Y en los años cincuenta se marcharon más de sesenta mil. Por eso aquí a Venezuela la llamamos, con cariño, la octava isla. Casi todas las familias canarias tienen a alguien que se fue. Muchos volvieron e invirtieron aquí lo ahorrado, y en los últimos años ha pasado al revés: hijos y nietos de aquellos emigrantes han venido desde Venezuela a vivir en las islas. Hoy muchas de estas huertas se van quedando sin nadie que las trabaje.",
+        // Traducción automática: pendiente de revisar por Javier.
+        en: "We're now in the medianías, the mountain belt between the coast and the forest, roughly between five hundred and twelve hundred metres. Look at the small, sloping vegetable plots, where people have always grown potatoes, maize and a few vines. For centuries, farming families with very little land lived here, and whenever a crisis came, many had only one way out: to emigrate. At the end of the nineteenth century, when artificial dyes ruined the cochineal trade, they left for Cuba, where a day's wage was worth many times more than here. In those years, four out of every five emigrants leaving the Canary Islands went to Cuba. Later, with the hunger of the post-war years, the destination was Venezuela. Between 1948 and 1951, thousands of Canary Islanders secretly crossed the Atlantic on sailing boats like the Telémaco, which arrived with one hundred and seventy-one people on board. And in the nineteen fifties more than sixty thousand left. That's why we affectionately call Venezuela the eighth island. Almost every Canarian family has someone who left. Many came back and invested their savings here, and in recent years it has happened the other way round: the children and grandchildren of those emigrants have come from Venezuela to live on the islands. Today, many of these plots are slowly being left with nobody to work them.",
+        // Traducción automática: pendiente de revisar por Javier.
+        de: "Wir sind jetzt in den Medianías, dem Berggürtel zwischen der Küste und dem Wald, ungefähr zwischen fünfhundert und zwölfhundert Metern. Schaut euch die kleinen Felder am Hang an, auf denen man schon immer Kartoffeln, Mais und etwas Wein angebaut hat. Jahrhundertelang lebten hier Bauernfamilien mit sehr wenig Land, und wenn eine Krise kam, blieb vielen nur ein Ausweg: auswandern. Ende des neunzehnten Jahrhunderts, als künstliche Farbstoffe das Geschäft mit der Cochenille zerstörten, gingen sie nach Kuba, wo ein Tageslohn ein Vielfaches von dem hier wert war. In jenen Jahren gingen vier von fünf Auswanderern, die die Kanaren verließen, nach Kuba. Später, mit dem Hunger der Nachkriegszeit, war Venezuela das Ziel. Zwischen 1948 und 1951 überquerten Tausende Kanarier heimlich den Atlantik, auf Segelschiffen wie der Telémaco, die mit einhunderteinundsiebzig Menschen an Bord ankam. Und in den fünfziger Jahren gingen mehr als sechzigtausend. Deshalb nennen wir Venezuela hier liebevoll die achte Insel. Fast jede kanarische Familie hat jemanden, der fortgegangen ist. Viele kamen zurück und investierten hier ihr Erspartes, und in den letzten Jahren ist es umgekehrt: Kinder und Enkel jener Auswanderer sind aus Venezuela gekommen, um auf den Inseln zu leben. Heute bleiben viele dieser Felder nach und nach ohne jemanden, der sie bewirtschaftet."
+      },
       "audio": {}
     },
     {
