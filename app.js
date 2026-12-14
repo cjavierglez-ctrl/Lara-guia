@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const BASE = window.LARA_RUTA;
-  const VERSION_APP = "20 · 14-dic-2026";
+  const VERSION_APP = "21 · 14-dic-2026";
   const $ = (id) => document.getElementById(id);
   const CLAVE = "lara-guia:" + BASE.id;
   // Si Javier ha editado paradas en el iPad, se usa su versión guardada.
@@ -311,7 +311,68 @@
     mostrarBotones();
   }
 
+  // ---------- Música de fondo ----------
+  const MUSICA = window.LARA_MUSICA || [];
+  const musica = { el: null, gain: null, actual: -1, on: leer("musica-on", "1") === "1", vol: parseFloat(leer("musica-vol", "0.25")) };
+  function prepararMusica() {
+    if (musica.el || !MUSICA.length) return;
+    musica.el = new Audio();
+    musica.el.preload = "auto";
+    musica.el.addEventListener("ended", () => otraCancion());
+    musica.el.addEventListener("error", () => setTimeout(() => otraCancion(), 1000));
+    // En el iPad el volumen de un <audio> no se puede tocar: se controla con Web Audio.
+    try {
+      ctxAudio = ctxAudio || new (window.AudioContext || window.webkitAudioContext)();
+      const src = ctxAudio.createMediaElementSource(musica.el);
+      musica.gain = ctxAudio.createGain();
+      musica.gain.gain.value = 0;
+      src.connect(musica.gain).connect(ctxAudio.destination);
+    } catch { musica.gain = null; }
+  }
+  function volumenMusica() { return estado.sonando ? musica.vol * 0.3 : musica.vol; }
+  function fundir(objetivo, seg) {
+    if (musica.gain) {
+      const g = musica.gain.gain, t = ctxAudio.currentTime;
+      g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(objetivo, t + seg);
+    } else if (musica.el) musica.el.volume = Math.min(1, objetivo);
+  }
+  function otraCancion() {
+    if (!musica.el) return;
+    let i = 0;
+    if (MUSICA.length > 1) { do { i = Math.floor(Math.random() * MUSICA.length); } while (i === musica.actual); }
+    musica.actual = i;
+    musica.el.src = MUSICA[i].archivo;
+    if (musica.gain) musica.gain.gain.value = 0;
+    musica.el.play().then(() => fundir(volumenMusica(), 3)).catch(() => {});
+    pintarMusica();
+  }
+  function ajustarMusica() {
+    const debe = musica.on && (estado.activa || musica.probando) && MUSICA.length;
+    if (!debe) {
+      if (musica.el && !musica.el.paused) { fundir(0, 1.5); setTimeout(() => { if (!(musica.on && (estado.activa || musica.probando))) { musica.el.pause(); pintarMusica(); } }, 1600); }
+      pintarMusica();
+      return;
+    }
+    prepararMusica();
+    if (!musica.el) return;
+    if (ctxAudio && ctxAudio.state === "suspended") ctxAudio.resume();
+    if (!musica.el.src) otraCancion();
+    else if (musica.el.paused) musica.el.play().then(() => fundir(volumenMusica(), 2)).catch(() => {});
+    else fundir(volumenMusica(), estado.sonando ? 0.8 : 2.5);
+    pintarMusica();
+  }
+  function pintarMusica() {
+    const info = $("musica-info");
+    if (!info) return;
+    $("musica-vol-valor").textContent = Math.round(musica.vol * 100) + " %";
+    if (!MUSICA.length) { info.textContent = "No hay canciones en la biblioteca."; return; }
+    const sonando = musica.el && !musica.el.paused && musica.actual >= 0;
+    info.textContent = (sonando ? "Sonando: «" + MUSICA[musica.actual].titulo + "»" : "Parada") + ` · ${MUSICA.length} ${MUSICA.length === 1 ? "canción" : "canciones"} en la biblioteca`;
+    $("musica-probar").textContent = musica.probando ? "⏹ Parar prueba" : "▶ Probar";
+  }
+
   function mostrarBotones() {
+    ajustarMusica();
     $("btn-pausa").hidden = !estado.sonando;
     $("btn-parar").hidden = !estado.sonando;
     $("btn-pausa").textContent = estado.pausado ? "▶ Seguir" : "⏸ Pausa";
@@ -474,6 +535,7 @@
     estado.activa = false;
     guardar("viaje-inicio", "0");
     chip("estado-gps", "GPS: toca «Empezar viaje»", "");
+    musica.probando = false;
     pintarNombreRuta(); mostrarBotones();
     aviso("Viaje terminado", "Cuando suban los siguientes clientes, toca «Empezar viaje».");
   }
@@ -532,7 +594,7 @@
       const frases = { es: "Hola, soy Lara. Así sueno a esta velocidad.", en: "Hello, I'm Lara. This is how I sound at this speed.", de: "Hallo, ich bin Lara. So klinge ich bei diesem Tempo.", fr: "Bonjour, je suis Lara. Voici ma voix à cette vitesse.", it: "Ciao, sono Lara. Ecco come suono a questa velocità.", nl: "Hallo, ik ben Lara. Zo klink ik op deze snelheid." };
       hablar(frases[estado.idioma] || frases.es, frases[estado.idioma] ? estado.idioma : "es", () => {});
     });
-    $("btn-config").addEventListener("click", () => { pintarInfoGPS(); $("config").showModal(); });
+    $("btn-config").addEventListener("click", () => { pintarInfoGPS(); pintarMusica(); $("config").showModal(); });
     $("cfg-cerrar").addEventListener("click", () => $("config").close());
     $("btn-ayuda-gps").addEventListener("click", () => { $("config").close(); $("ayuda-gps").showModal(); });
     $("ayuda-cerrar").addEventListener("click", () => $("ayuda-gps").close());
@@ -541,6 +603,13 @@
       else if (!estado.activa) empezar();
       else { pintarInfoGPS(); $("config").showModal(); }
     });
+    $("musica-on").checked = musica.on;
+    $("musica-on").addEventListener("change", (e) => { musica.on = e.target.checked; guardar("musica-on", musica.on ? "1" : "0"); ajustarMusica(); });
+    $("musica-vol").value = musica.vol;
+    $("musica-vol").addEventListener("input", (e) => { musica.vol = parseFloat(e.target.value); guardar("musica-vol", musica.vol); if (musica.el && !musica.el.paused) fundir(volumenMusica(), 0.3); pintarMusica(); });
+    $("musica-probar").addEventListener("click", () => { musica.probando = !musica.probando; if (musica.probando && !musica.on) { musica.on = true; $("musica-on").checked = true; guardar("musica-on", "1"); } ajustarMusica(); });
+    $("musica-otra").addEventListener("click", () => { if (musica.el && !musica.el.paused) otraCancion(); else { musica.probando = true; ajustarMusica(); } });
+    pintarMusica();
     $("auto").checked = leer("auto", "1") === "1";
     $("btn-auto").addEventListener("click", cambiarAuto);
     pintarAuto();

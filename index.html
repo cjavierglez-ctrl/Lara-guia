@@ -94,6 +94,19 @@
     </section>
 
     <section class="cfg-grupo">
+      <h3>Música de fondo</h3>
+      <label class="interruptor"><input type="checkbox" id="musica-on" checked> Música suave durante el viaje (baja sola cuando habla Lara)</label>
+      <label class="campo">Volumen de la música: <b id="musica-vol-valor"></b>
+        <input type="range" id="musica-vol" min="0.05" max="0.6" step="0.05" value="0.25">
+      </label>
+      <p class="mini" id="musica-info">—</p>
+      <div class="fila">
+        <button id="musica-probar" class="btn" type="button">▶ Probar</button>
+        <button id="musica-otra" class="btn" type="button">⏭ Otra canción</button>
+      </div>
+    </section>
+
+    <section class="cfg-grupo">
       <h3>Paradas</h3>
       <label class="interruptor"><input type="checkbox" id="cortes" checked> Tono y frase cortés antes de cada parada automática</label>
       <button id="btn-reiniciar" class="btn" type="button">↺ Reiniciar paradas contadas (para un viaje nuevo)</button>
@@ -177,6 +190,7 @@
     </div>
   </dialog>
   <script src="data/ruta-teide.js"></script>
+  <script src="data/musica.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

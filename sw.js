@@ -1,12 +1,16 @@
 // Guarda toda la app en el iPad para que funcione sin cobertura.
 // Sube VERSION cada vez que cambien textos, audios o código.
-const VERSION = "lara-guia-v20";
+const VERSION = "lara-guia-v21";
+// La lista de canciones está en data/musica.js.
+importScripts("data/musica.js");
+const MUSICA = (self.LARA_MUSICA || []).map((c) => c.archivo);
 const ARCHIVOS = [
   "./",
   "index.html",
   "styles.css",
   "app.js",
   "data/ruta-teide.js",
+  "data/musica.js",
   "manifest.webmanifest",
   "icons/icon-180.png",
   "icons/icon-192.png",
@@ -15,7 +19,10 @@ const ARCHIVOS = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) =>
+    // Primero la app; la música aparte, para que una canción que falle no impida guardar la app.
+    c.addAll(ARCHIVOS).then(() => Promise.all(MUSICA.map((m) => c.add(m).catch(() => {}))))
+  ).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -24,12 +31,32 @@ self.addEventListener("activate", (e) => {
   );
 });
 
+// Safari pide la música «a trozos» (cabecera Range): se responden los trozos desde la copia guardada.
+async function trozo(req) {
+  const hit = await caches.match(req.url, { ignoreSearch: true });
+  if (!hit) return fetch(req);
+  const blob = await hit.blob();
+  const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get("range") || "");
+  const ini = m && m[1] ? parseInt(m[1], 10) : 0;
+  const fin = m && m[2] ? parseInt(m[2], 10) : blob.size - 1;
+  return new Response(blob.slice(ini, fin + 1), {
+    status: 206,
+    headers: {
+      "Content-Type": hit.headers.get("Content-Type") || "audio/mpeg",
+      "Content-Range": `bytes ${ini}-${fin}/${blob.size}`,
+      "Content-Length": String(fin - ini + 1),
+      "Accept-Ranges": "bytes"
+    }
+  });
+}
+
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  if (e.request.headers.has("range")) { e.respondWith(trozo(e.request)); return; }
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then((hit) =>
       hit || fetch(e.request).then((r) => {
-        if (r.ok && new URL(e.request.url).origin === location.origin) {
+        if (r.status === 200 && new URL(e.request.url).origin === location.origin) {
           const copia = r.clone();
           caches.open(VERSION).then((c) => c.put(e.request, copia));
         }
