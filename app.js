@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const BASE = window.LARA_RUTA;
-  const VERSION_APP = "10 · 14-dic-2026";
+  const VERSION_APP = "11 · 14-dic-2026";
   const $ = (id) => document.getElementById(id);
   const CLAVE = "lara-guia:" + BASE.id;
   // Si Javier ha editado paradas en el iPad, se usa su versión guardada.
@@ -436,7 +436,16 @@
       if (k === estado.idioma) o.selected = true;
       selIdioma.appendChild(o);
     });
-    selIdioma.addEventListener("change", () => { estado.idioma = selIdioma.value; guardar("idioma", estado.idioma); cargarVoces(); pintarEstadoParadas(); });
+    selIdioma.addEventListener("change", () => {
+      estado.idioma = selIdioma.value; guardar("idioma", estado.idioma); cargarVoces(); pintarEstadoParadas();
+      const conTexto = RUTA.paradas.filter((p) => p.texto && p.texto.es);
+      const traducidas = conTexto.filter((p) => p.texto[estado.idioma]).length;
+      const nombre = RUTA.idiomas[estado.idioma];
+      aviso("Idioma: " + nombre, estado.idioma === "es"
+        ? "Lara hablará en español."
+        : `Lara hablará en ${nombre}. Hay ${traducidas} de ${conTexto.length} paradas traducidas; las que falten se leerán en español.` +
+          ((!voces.length || elegirVoz(estado.idioma)) ? "" : " Ojo: este iPad no tiene voz para este idioma (Ajustes → Accesibilidad → Contenido leído → Voces)."));
+    });
     $("voz").addEventListener("change", (e) => { estado.vozNombre = e.target.value; guardar("voz", estado.vozNombre); });
     $("velocidad").value = estado.velocidad;
     $("velocidad").addEventListener("input", (e) => { estado.velocidad = parseFloat(e.target.value); guardar("velocidad", estado.velocidad); pintarVelocidad(); });

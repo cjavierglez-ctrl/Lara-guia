@@ -1,6 +1,6 @@
 // Guarda toda la app en el iPad para que funcione sin cobertura.
 // Sube VERSION cada vez que cambien textos, audios o código.
-const VERSION = "lara-guia-v10";
+const VERSION = "lara-guia-v11";
 const ARCHIVOS = [
   "./",
   "index.html",
