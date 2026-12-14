@@ -6,6 +6,7 @@
 (function () {
   "use strict";
   const BASE = window.LARA_RUTA;
+  const VERSION_APP = "10 · 14-dic-2026";
   const $ = (id) => document.getElementById(id);
   const CLAVE = "lara-guia:" + BASE.id;
   // Si Javier ha editado paradas en el iPad, se usa su versión guardada.
@@ -22,6 +23,7 @@
     idioma: leer("idioma", "es"),
     vozNombre: leer("voz", ""),
     velocidad: parseFloat(leer("velocidad", "0.95")),
+    tonoVoz: parseFloat(leer("tono-voz", "1")),
     contadas: new Set(JSON.parse(leer("contadas", "[]"))),
     cola: [],
     sonando: null,
@@ -265,6 +267,7 @@
       u.lang = LOCALES[idioma] || idioma;
       if (voz) u.voice = voz;
       u.rate = estado.velocidad;
+      u.pitch = estado.tonoVoz;
       if (i === frases.length - 1) { u.onend = fin; u.onerror = (e) => { if (e.error !== "interrupted" && e.error !== "canceled") fin(); }; }
       speechSynthesis.speak(u);
     });
@@ -292,6 +295,40 @@
     $("btn-parar").hidden = !estado.sonando;
     $("btn-pausa").textContent = estado.pausado ? "▶ Seguir" : "⏸ Pausa";
     $("btn-empezar").hidden = estado.activa;
+  }
+
+  function pintarAuto() {
+    const on = $("auto").checked;
+    const b = $("btn-auto");
+    b.textContent = on ? "⏸ Pausar paradas automáticas" : "▶ Reanudar paradas automáticas";
+    b.classList.toggle("pausadas", !on);
+    document.body.classList.toggle("auto-pausado", !on);
+  }
+  function cambiarAuto() {
+    $("auto").checked = !$("auto").checked;
+    guardar("auto", $("auto").checked ? "1" : "0");
+    pintarAuto();
+    if ($("auto").checked) {
+      aviso("Paradas automáticas en marcha", "Lara volverá a contar sola las paradas al llegar.");
+      if (estado.posicion) comprobarGeocercas();
+    } else {
+      aviso("Paradas automáticas en pausa", "Lara no dirá nada al llegar a las paradas hasta que toques «Reanudar». Puedes seguir contándolas a mano tocándolas en la lista.");
+    }
+  }
+  function pintarVelocidad() {
+    const v = estado.velocidad;
+    $("velocidad-valor").textContent = Math.abs(v - 1) < 0.01 ? "normal" : Math.round(v * 100) + " %" + (v < 1 ? " (más lenta)" : " (más rápida)");
+    $("tono-valor").textContent = Math.abs(estado.tonoVoz - 1) < 0.01 ? "normal" : estado.tonoVoz < 1 ? "más grave" : "más agudo";
+  }
+  async function pintarInfoGPS() {
+    let t = "GPS: " + $("estado-gps").textContent.replace(/^GPS:\s*/, "").replace(" · toca aquí", "");
+    try {
+      if (navigator.permissions) {
+        const r = await navigator.permissions.query({ name: "geolocation" });
+        t += " · Permiso: " + ({ granted: "concedido", denied: "denegado", prompt: "lo pedirá al tocar «Empezar ruta»" }[r.state] || r.state);
+      }
+    } catch {}
+    $("cfg-gps").textContent = t;
   }
 
   function aviso(titulo, texto) {
@@ -328,10 +365,18 @@
   }
   function arrancarGPS() {
     if (!("geolocation" in navigator)) { chip("estado-gps", "GPS: no disponible", "mal"); return; }
+    if (estado.watchId != null) navigator.geolocation.clearWatch(estado.watchId);
+    estado.gpsSinPermiso = false;
     chip("estado-gps", "GPS: buscando…", "");
     estado.watchId = navigator.geolocation.watchPosition(
       (pos) => { if (!estado.simulador) alMoverse([pos.coords.latitude, pos.coords.longitude], pos.coords.accuracy); },
-      (err) => chip("estado-gps", err.code === 1 ? "GPS: sin permiso" : "GPS: sin señal", "mal"),
+      (err) => {
+        if (err.code === 1) {
+          chip("estado-gps", "GPS: sin permiso · toca aquí", "mal");
+          estado.gpsSinPermiso = true;
+          aviso("El GPS no tiene permiso", "Toca el botón rojo «GPS» de arriba y te explico cómo activarlo en los Ajustes del iPad. Mientras tanto puedes contar las paradas tocándolas.");
+        } else chip("estado-gps", "GPS: buscando señal…", "");
+      },
       { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 }
     );
   }
@@ -340,6 +385,7 @@
   function simular() {
     if (estado.simulador) { clearInterval(estado.simulador); estado.simulador = null; $("btn-simular").textContent = "🚕 Simular el recorrido (sin moverse)"; return; }
     if (!estado.activa) empezar();
+    if ($("config").open) $("config").close();
     const puntos = [];
     for (let i = 0; i < RUTA.trazado.length - 1; i++) {
       const a = RUTA.trazado[i], b = RUTA.trazado[i + 1];
@@ -393,7 +439,29 @@
     selIdioma.addEventListener("change", () => { estado.idioma = selIdioma.value; guardar("idioma", estado.idioma); cargarVoces(); pintarEstadoParadas(); });
     $("voz").addEventListener("change", (e) => { estado.vozNombre = e.target.value; guardar("voz", estado.vozNombre); });
     $("velocidad").value = estado.velocidad;
-    $("velocidad").addEventListener("input", (e) => { estado.velocidad = parseFloat(e.target.value); guardar("velocidad", estado.velocidad); });
+    $("velocidad").addEventListener("input", (e) => { estado.velocidad = parseFloat(e.target.value); guardar("velocidad", estado.velocidad); pintarVelocidad(); });
+    $("tono-voz").value = estado.tonoVoz;
+    $("tono-voz").addEventListener("input", (e) => { estado.tonoVoz = parseFloat(e.target.value); guardar("tono-voz", estado.tonoVoz); pintarVelocidad(); });
+    pintarVelocidad();
+    $("btn-probar-voz").addEventListener("click", () => {
+      if (estado.sonando) return;
+      const frases = { es: "Hola, soy Lara. Así sueno a esta velocidad.", en: "Hello, I'm Lara. This is how I sound at this speed.", de: "Hallo, ich bin Lara. So klinge ich bei diesem Tempo.", fr: "Bonjour, je suis Lara. Voici ma voix à cette vitesse.", it: "Ciao, sono Lara. Ecco come suono a questa velocità.", nl: "Hallo, ik ben Lara. Zo klink ik op deze snelheid." };
+      hablar(frases[estado.idioma] || frases.es, frases[estado.idioma] ? estado.idioma : "es", () => {});
+    });
+    $("btn-config").addEventListener("click", () => { pintarInfoGPS(); $("config").showModal(); });
+    $("cfg-cerrar").addEventListener("click", () => $("config").close());
+    $("btn-ayuda-gps").addEventListener("click", () => { $("config").close(); $("ayuda-gps").showModal(); });
+    $("ayuda-cerrar").addEventListener("click", () => $("ayuda-gps").close());
+    $("estado-gps").addEventListener("click", () => {
+      if (estado.gpsSinPermiso || !("geolocation" in navigator)) $("ayuda-gps").showModal();
+      else if (!estado.activa) empezar();
+      else { pintarInfoGPS(); $("config").showModal(); }
+    });
+    $("auto").checked = leer("auto", "1") === "1";
+    $("btn-auto").addEventListener("click", cambiarAuto);
+    pintarAuto();
+    $("info-version").textContent = "Versión " + VERSION_APP;
+    chip("estado-gps", "GPS: toca «Empezar ruta»", "");
     $("cortes").checked = leer("cortes", "1") === "1";
     $("cortes").addEventListener("change", (e) => guardar("cortes", e.target.checked ? "1" : "0"));
     $("btn-empezar").addEventListener("click", empezar);
