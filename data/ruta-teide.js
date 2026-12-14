@@ -202,7 +202,7 @@ window.LARA_RUTA = {
       "automatica": false,
       "coords": null,
       "radio": 300,
-      "estado": "pendiente",
+      "estado": "aprobado",
       "nota": "Área recreativa pasado el barrio de Aguamansa, a unos 1.000-1.200 m, en un antiguo cráter volcánico rodeado de pinar canario y monteverde. Punto de partida de senderos.",
       "tramo": "TF-21 media",
       "carretera": "Desvío en la TF-21 (km 16,2 según el Ayuntamiento; km 21,2 según otra fuente)",
@@ -215,7 +215,13 @@ window.LARA_RUTA = {
         "https://www.laorotava.es/turismo/la-caldera-recreational-area",
         "https://www.tenerifeon.es/en/facilities/recreational-area/la-caldera"
       ],
-      "texto": {},
+      "texto": {
+        es: "Estamos subiendo por Aguamansa, a unos mil metros de altura. Fijaos en el bosque: aquí se mezcla el pino canario con el monteverde, también llamado laurisilva, porque las hojas de muchos de sus árboles se parecen a las del laurel. Es una auténtica reliquia: hace millones de años, selvas como esta cubrían las orillas del Mediterráneo, pero los cambios del clima las borraron del continente, y solo sobrevivieron en islas atlánticas como estas. Su secreto son las nubes: la niebla que traen los alisios se engancha en los árboles y les da casi tanta agua como la propia lluvia. Antes de la conquista castellana, estos montes pertenecían a Taoro. Los guanches, los primeros habitantes de Tenerife, tenían la isla dividida en nueve territorios llamados menceyatos, y cada uno lo gobernaba un mencey, algo así como un rey o el jefe de esa comarca. Taoro ocupaba todo este valle, y era el más rico y poderoso de todos. Cada verano, sus pastores subían con los rebaños desde la costa hasta las cumbres del Teide buscando pastos, y bajaban otra vez con el frío. Hoy este monte forma parte del Parque Natural de la Corona Forestal, el mayor espacio protegido de Canarias, que ocupa casi la cuarta parte de Tenerife.",
+        // Traducción automática: pendiente de revisar por Javier.
+        en: "We're now climbing through Aguamansa, at about a thousand metres above sea level. Take a look at the forest: here the Canary Island pine mixes with the monteverde, also called laurel forest, because the leaves of many of its trees look like those of the bay laurel. It's a true relic: millions of years ago, forests like this covered the shores of the Mediterranean, but climate change wiped them out on the mainland, and they only survived on Atlantic islands like these. Their secret is the clouds: the mist brought by the trade winds catches on the trees and gives them almost as much water as the rain itself. Before the Castilian conquest, these hills belonged to Taoro. The Guanches, the first inhabitants of Tenerife, had divided the island into nine territories called menceyatos, and each one was ruled by a mencey, something like a king or the chief of that area. Taoro covered this whole valley, and it was the richest and most powerful of them all. Every summer, its shepherds drove their flocks up from the coast to the high slopes of Teide in search of pasture, and came back down again when the cold set in. Today this forest is part of the Corona Forestal Natural Park, the largest protected area in the Canary Islands, covering almost a quarter of Tenerife.",
+        // Traducción automática: pendiente de revisar por Javier.
+        de: "Wir fahren jetzt durch Aguamansa hinauf, auf etwa tausend Metern Höhe. Schaut euch den Wald an: Hier mischt sich die Kanarische Kiefer mit dem Monteverde, auch Lorbeerwald genannt, weil die Blätter vieler seiner Bäume denen des Lorbeers ähneln. Er ist ein echtes Relikt: Vor Millionen von Jahren bedeckten solche Wälder die Ufer des Mittelmeers, doch Klimaveränderungen ließen sie auf dem Festland verschwinden, und nur auf atlantischen Inseln wie diesen haben sie überlebt. Ihr Geheimnis sind die Wolken: Der Nebel, den die Passatwinde bringen, bleibt in den Bäumen hängen und gibt ihnen fast so viel Wasser wie der Regen selbst. Vor der kastilischen Eroberung gehörten diese Berge zu Taoro. Die Guanchen, die ersten Bewohner Teneriffas, hatten die Insel in neun Gebiete geteilt, die Menceyatos, und jedes wurde von einem Mencey regiert, so etwas wie ein König oder das Oberhaupt dieser Gegend. Taoro umfasste dieses ganze Tal und war das reichste und mächtigste von allen. Jeden Sommer trieben seine Hirten die Herden von der Küste bis hinauf zu den Höhen des Teide, auf der Suche nach Weiden, und kehrten mit der Kälte wieder zurück. Heute gehört dieser Wald zum Naturpark Corona Forestal, dem größten Schutzgebiet der Kanaren, der fast ein Viertel Teneriffas einnimmt."
+      },
       "audio": {}
     },
     {
@@ -656,7 +662,7 @@ window.LARA_RUTA = {
         -16.50728
       ],
       "radio": 200,
-      "estado": "pendiente",
+      "estado": "aprobado",
       "nota": "Mirador a 320 m con todo el valle de La Orotava: Puerto de la Cruz, La Orotava, Los Realejos y el Teide al fondo. Homenaje a Alexander von Humboldt, que visitó Tenerife en 1799; tiene escultura y placa (inaugurado en 2010).",
       "tramo": "Variante este (Cuesta de la Villa)",
       "carretera": "Carretera La Orotava–Santa Cruz, antes de la Cuesta de la Villa (320 m)",
@@ -671,7 +677,13 @@ window.LARA_RUTA = {
         "https://www.laorotava.es/turismo/en/viewpoint-route/",
         "https://queverentenerife.es/miradores-de-tenerife/"
       ],
-      "texto": {},
+      "texto": {
+        es: "Desde aquí se ve todo el valle de La Orotava: Puerto de la Cruz, La Orotava, Los Realejos y, al fondo, el Teide. El mirador lleva el nombre de Alexander von Humboldt, el gran naturalista alemán, que pasó por Tenerife en 1799 y quedó fascinado con este valle. Pero mucho antes de que llegaran los europeos, este valle tenía otro nombre: Taoro. Los guanches, los primeros habitantes de Tenerife, dividían la isla en nueve territorios, los menceyatos, y cada uno lo gobernaba un mencey, que vendría a ser lo que hoy llamaríamos un rey o el jefe de esa comarca. Taoro era el más rico y poderoso de todos, e iba desde Los Realejos hasta Santa Úrsula, La Matanza y La Victoria. Su mencey más famoso fue Bencomo, nacido en este valle, que encabezó la resistencia guanche contra las tropas castellanas de Alonso Fernández de Lugo. Bencomo murió en la batalla de Aguere. Después, el último jefe de Taoro, Bentor, se quitó la vida tras ser derrotado, y con él terminó la conquista de Tenerife y de todas las Canarias. Más de quinientos años después, Bencomo sigue siendo para muchos canarios un símbolo de orgullo.",
+        // Traducción automática: pendiente de revisar por Javier.
+        en: "From here you can see the whole Orotava Valley: Puerto de la Cruz, La Orotava, Los Realejos and, in the background, Teide. The viewpoint is named after Alexander von Humboldt, the great German naturalist, who passed through Tenerife in 1799 and was fascinated by this valley. But long before the Europeans arrived, this valley had another name: Taoro. The Guanches, the first inhabitants of Tenerife, divided the island into nine territories, the menceyatos, and each one was ruled by a mencey, something like what we would call a king or the chief of that area today. Taoro was the richest and most powerful of them all, stretching from Los Realejos to Santa Úrsula, La Matanza and La Victoria. Its most famous mencey was Bencomo, born in this valley, who led the Guanche resistance against the Castilian troops of Alonso Fernández de Lugo. Bencomo died in the battle of Aguere. Afterwards, the last chief of Taoro, Bentor, took his own life after being defeated, and with him the conquest of Tenerife and of all the Canary Islands came to an end. More than five hundred years later, Bencomo is still a symbol of pride for many Canary Islanders.",
+        // Traducción automática: pendiente de revisar por Javier.
+        de: "Von hier aus seht ihr das ganze Orotava-Tal: Puerto de la Cruz, La Orotava, Los Realejos und im Hintergrund den Teide. Der Aussichtspunkt trägt den Namen von Alexander von Humboldt, dem großen deutschen Naturforscher, der 1799 auf Teneriffa war und von diesem Tal begeistert war. Doch lange bevor die Europäer kamen, hatte dieses Tal einen anderen Namen: Taoro. Die Guanchen, die ersten Bewohner Teneriffas, teilten die Insel in neun Gebiete, die Menceyatos, und jedes wurde von einem Mencey regiert, so etwas wie ein König oder das Oberhaupt dieser Gegend. Taoro war das reichste und mächtigste von allen und reichte von Los Realejos bis Santa Úrsula, La Matanza und La Victoria. Sein berühmtester Mencey war Bencomo, in diesem Tal geboren, der den Widerstand der Guanchen gegen die kastilischen Truppen von Alonso Fernández de Lugo anführte. Bencomo starb in der Schlacht von Aguere. Danach nahm sich der letzte Anführer von Taoro, Bentor, nach seiner Niederlage das Leben, und mit ihm endete die Eroberung Teneriffas und aller Kanarischen Inseln. Mehr als fünfhundert Jahre später ist Bencomo für viele Kanarier immer noch ein Symbol des Stolzes."
+      },
       "audio": {}
     },
     {
