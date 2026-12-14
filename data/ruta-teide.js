@@ -129,8 +129,14 @@ window.LARA_RUTA = {
       automatica: true,
       coords: [28.3910, -16.5240],
       radio: 400,
-      estado: "pendiente",
-      texto: {},
+      estado: "aprobado",
+      texto: {
+        es: "Entramos en La Orotava. Y aquí empieza otro capítulo de nuestra historia: el de la conquista y el vino. La conquista de Tenerife por la Corona de Castilla terminó en 1496, y pocos años después, en 1502, las tierras y el agua de este valle, el más fértil de la isla, se repartieron entre los hidalgos, los parientes del conquistador y los que habían prestado dinero para la guerra. Primero plantaron caña de azúcar, con ingenios dirigidos por portugueses venidos de Madeira. Pero en la segunda mitad del siglo dieciséis la viña le ganó el terreno, y en el diecisiete La Orotava se convirtió en el gran centro del vino de Canarias. Su malvasía se bebía en Inglaterra, Holanda, Alemania y América, y salía por el puerto que acabamos de dejar atrás. Con aquella riqueza crecieron familias muy poderosas, que formaron un círculo cerrado conocido como las Doce Casas, y levantaron casonas con el escudo de su linaje en la fachada. La Villa llegó a tener tanto peso que en 1648 el rey Felipe IV la separó de La Laguna, de la que dependía. Por eso hoy es la única Villa Exenta de Canarias, y aquí todo el mundo la llama, simplemente, la Villa.",
+        // Traducción automática: pendiente de revisar por Javier.
+        en: "We're now entering La Orotava. And here another chapter of our history begins: the chapter of conquest and wine. The conquest of Tenerife by the Crown of Castile ended in 1496, and a few years later, in 1502, the land and water of this valley, the most fertile on the island, were shared out among the noblemen, the conqueror's relatives and those who had lent money for the war. At first they planted sugar cane, with sugar mills run by Portuguese who came from Madeira. But in the second half of the sixteenth century the vineyards took over, and in the seventeenth century La Orotava became the great centre of Canary Island wine. Its malmsey was drunk in England, Holland, Germany and the Americas, and it was shipped from the port we've just left behind. With all that wealth, some very powerful families grew up, forming a closed circle known as the Twelve Houses, and they built grand mansions with their family coat of arms on the front. The town became so important that in 1648 King Philip the Fourth separated it from La Laguna, which it had depended on. That's why today it is the only Villa Exenta, the only independent royal town, in the Canary Islands, and everyone here simply calls it the Villa.",
+        // Traducción automática: pendiente de revisar por Javier.
+        de: "Wir fahren jetzt nach La Orotava hinein. Und hier beginnt ein neues Kapitel unserer Geschichte: das der Eroberung und des Weins. Die Eroberung Teneriffas durch die Krone von Kastilien endete 1496, und wenige Jahre später, im Jahr 1502, wurden Land und Wasser dieses Tals, des fruchtbarsten der Insel, unter den Adligen, den Verwandten des Eroberers und denen verteilt, die Geld für den Krieg geliehen hatten. Zuerst pflanzte man Zuckerrohr an, mit Zuckermühlen, die von Portugiesen aus Madeira geführt wurden. Doch in der zweiten Hälfte des sechzehnten Jahrhunderts setzte sich der Weinbau durch, und im siebzehnten Jahrhundert wurde La Orotava zum großen Zentrum des kanarischen Weins. Sein Malvasier wurde in England, Holland, Deutschland und Amerika getrunken und über den Hafen verschifft, den wir gerade hinter uns gelassen haben. Mit diesem Reichtum wuchsen sehr mächtige Familien heran, die einen geschlossenen Kreis bildeten, bekannt als die Zwölf Häuser, und sie bauten herrschaftliche Häuser mit ihrem Familienwappen an der Fassade. Die Stadt wurde so bedeutend, dass König Philipp der Vierte sie 1648 von La Laguna trennte, von dem sie bis dahin abhing. Deshalb ist sie heute die einzige Villa Exenta, also die einzige freie königliche Stadt der Kanaren, und alle hier nennen sie einfach die Villa."
+      },
       audio: {}
     },
     // ---- Puntos del inventario (12-nov-2026): sin texto todavía. Lara no dice nada hasta que tengan texto.es ----
@@ -144,7 +150,7 @@ window.LARA_RUTA = {
         -16.52472
       ],
       "radio": 150,
-      "estado": "pendiente",
+      "estado": "aprobado",
       "nota": "Villa exenta desde 1648 por Felipe IV. Iglesia de la Concepción, la gran obra barroca de Canarias (actual de 1768-1788, sobre una ermita de 1516; ayudaron con dinero los emigrantes en Cuba). Casa de los Balcones, casona del siglo XVII con balcones de tea.",
       "tramo": "La Orotava",
       "carretera": "Centro de la villa (no siempre se pasa)",
@@ -158,7 +164,13 @@ window.LARA_RUTA = {
         "https://www.webtenerife.co.uk/tenerife/art-and-culture/architecture/traditional/iglesia-de-la-concepcion-la-orotava/",
         "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/orotava/places-interest/casa-balcones/"
       ],
-      "texto": {},
+      "texto": {
+        es: "Estamos en el casco histórico de La Orotava, que se conserva casi entero. Fijaos en las casas: muchas llevan el escudo de piedra de la familia que las construyó, y lucen balcones de madera de tea, que es el corazón resinoso de los pinos canarios viejos, tan duro que ni la carcoma puede con él. La más famosa es la Casa de los Balcones, del siglo diecisiete, con un patio canario precioso; hoy es un centro de artesanía que se puede visitar. Y la iglesia de la cúpula y las dos torres es la de la Concepción, con una de las fachadas barrocas más bonitas de Canarias, y es Monumento Nacional desde 1948. La iglesia anterior quedó muy dañada por los terremotos de 1704 y 1705, y la actual se levantó entre 1768 y 1788. Para pagarla, el rey dio permiso para vender en Venezuela cientos de toneladas de vino y aguardiente de la isla sin pagar impuestos. Así que, en cierto modo, esta iglesia está hecha de vino.",
+        // Traducción automática: pendiente de revisar por Javier.
+        en: "We're in the historic centre of La Orotava, which has been preserved almost completely. Take a look at the houses: many of them bear the stone coat of arms of the family who built them, and they have balconies made of tea wood, the resin-rich heartwood of old Canary Island pines, so hard that not even woodworm can damage it. The most famous is the House of the Balconies, from the seventeenth century, with a beautiful Canarian courtyard; today it's a craft centre you can visit. And the church with the dome and the two towers is the Church of the Conception, with one of the most beautiful baroque façades in the Canary Islands; it has been a National Monument since 1948. The earlier church was badly damaged by the earthquakes of 1704 and 1705, and the present one was built between 1768 and 1788. To pay for it, the king gave permission to sell hundreds of tons of the island's wine and brandy in Venezuela without paying taxes. So, in a way, this church is made of wine.",
+        // Traducción automática: pendiente de revisar por Javier.
+        de: "Wir sind in der Altstadt von La Orotava, die fast vollständig erhalten ist. Schaut euch die Häuser an: Viele tragen das steinerne Wappen der Familie, die sie gebaut hat, und haben Balkone aus Teaholz, dem harzreichen Kernholz alter kanarischer Kiefern, so hart, dass ihm nicht einmal der Holzwurm etwas anhaben kann. Das berühmteste ist das Haus der Balkone aus dem siebzehnten Jahrhundert, mit einem wunderschönen kanarischen Innenhof; heute ist es ein Kunsthandwerkszentrum, das man besichtigen kann. Und die Kirche mit der Kuppel und den zwei Türmen ist die Kirche der Empfängnis, mit einer der schönsten Barockfassaden der Kanaren; seit 1948 ist sie Nationaldenkmal. Die frühere Kirche wurde durch die Erdbeben von 1704 und 1705 schwer beschädigt, und die heutige wurde zwischen 1768 und 1788 errichtet. Um sie zu bezahlen, erlaubte der König, Hunderte Tonnen Wein und Branntwein der Insel steuerfrei in Venezuela zu verkaufen. Man könnte also sagen: Diese Kirche ist aus Wein gebaut."
+      },
       "audio": {}
     },
     {

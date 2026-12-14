@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const BASE = window.LARA_RUTA;
-  const VERSION_APP = "12 · 14-dic-2026";
+  const VERSION_APP = "13 · 14-dic-2026";
   const $ = (id) => document.getElementById(id);
   const CLAVE = "lara-guia:" + BASE.id;
   // Si Javier ha editado paradas en el iPad, se usa su versión guardada.
@@ -19,6 +19,13 @@
         const borradas = new Set(guardada.borradas || []);
         const RETIRADAS = new Set(["p9-parque-nacional"]);
         const paradas = guardada.paradas.filter((p) => !RETIRADAS.has(p.id) || (p.texto && Object.keys(p.texto).length));
+        // Si una parada guardada sigue sin texto y la app ya trae texto nuevo, se coge el de la app.
+        paradas.forEach((p) => {
+          const b = BASE.paradas.find((q) => q.id === p.id);
+          if (b && b.texto && Object.keys(b.texto).length && !(p.texto && Object.keys(p.texto).length)) {
+            p.texto = JSON.parse(JSON.stringify(b.texto)); p.estado = b.estado;
+          }
+        });
         const ids = new Set(paradas.map((p) => p.id));
         BASE.paradas.forEach((p) => { if (!ids.has(p.id) && !borradas.has(p.id)) paradas.push(JSON.parse(JSON.stringify(p))); });
         return Object.assign({}, BASE, { paradas, borradas: [...borradas] });
