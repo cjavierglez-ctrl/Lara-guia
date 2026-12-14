@@ -1,6 +1,6 @@
 // Guarda toda la app en el iPad para que funcione sin cobertura.
 // Sube VERSION cada vez que cambien textos, audios o código.
-const VERSION = "lara-guia-v22";
+const VERSION = "lara-guia-v23";
 // La lista de canciones está en data/musica.js.
 importScripts("data/musica.js");
 const MUSICA = (self.LARA_MUSICA || []).map((c) => c.archivo);
@@ -23,7 +23,9 @@ const ARCHIVOS = [
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) =>
     // Primero la app; la música aparte, para que una canción que falle no impida guardar la app.
-    c.addAll(ARCHIVOS).then(() => Promise.all(MUSICA.map((m) => c.add(m).catch(() => {}))))
+    // cache: "reload" para no coger copias viejas guardadas por el navegador.
+    c.addAll(ARCHIVOS.map((u) => new Request(u, { cache: "reload" })))
+      .then(() => Promise.all(MUSICA.map((m) => c.match(m).then((ya) => ya || caches.match(m)).then((ya) => ya ? c.put(m, ya) : c.add(new Request(m, { cache: "reload" }))).catch(() => {}))))
   ).then(() => self.skipWaiting()));
 });
 

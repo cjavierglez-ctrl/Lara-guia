@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const BASE = window.LARA_RUTA;
-  const VERSION_APP = "22 · 14-dic-2026";
+  const VERSION_APP = "23 · 14-dic-2026";
   const $ = (id) => document.getElementById(id);
   const CLAVE = "lara-guia:" + BASE.id;
   // Si Javier ha editado paradas en el iPad, se usa su versión guardada.
@@ -793,6 +793,8 @@
     $("btn-auto").addEventListener("click", cambiarAuto);
     pintarAuto();
     $("info-version").textContent = "Versión " + VERSION_APP;
+    $("version").textContent = "v" + VERSION_APP.split(" ")[0];
+    $("aviso-version").addEventListener("click", () => location.reload());
     chip("estado-gps", "GPS: toca «Empezar viaje»", "");
     $("cortes").checked = leer("cortes", "1") === "1";
     $("cortes").addEventListener("change", (e) => guardar("cortes", e.target.checked ? "1" : "0"));
@@ -826,9 +828,22 @@
     const info = $("info-offline");
     if (!("serviceWorker" in navigator)) { info.textContent = "Este navegador no permite guardar la app para usar sin cobertura."; return; }
     try {
-      await navigator.serviceWorker.register("sw.js");
+      const reg = await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
       await navigator.serviceWorker.ready;
       info.textContent = "✓ App guardada en el iPad: funciona sin cobertura.";
+      // Buscar versión nueva al abrir, al volver a la app y cada 30 minutos (si hay cobertura).
+      const buscar = () => { if (navigator.onLine) reg.update().catch(() => {}); };
+      buscar();
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") buscar(); });
+      setInterval(buscar, 30 * 60 * 1000);
+      // Cuando la versión nueva ya está descargada, se recarga sola si no hay viaje en marcha;
+      // si lo hay, sale un aviso para actualizar con un toque cuando convenga.
+      let recargando = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (recargando) return;
+        if (!estado.activa && !estado.sonando) { recargando = true; location.reload(); }
+        else $("aviso-version").hidden = false;
+      });
     } catch (e) {
       info.textContent = "No se pudo guardar para usar sin cobertura (" + e.message + ").";
     }

@@ -19,7 +19,7 @@
   <header class="barra">
     <div class="marca">
       <h1>Lara Gu<span class="ia">IA</span></h1>
-      <p id="nombre-ruta" class="sub"></p>
+      <p class="sub"><span id="nombre-ruta"></span> <span id="version" class="version"></span></p>
     </div>
     <div class="estados">
       <button id="estado-gps" class="chip" type="button">GPS: apagado</button>
@@ -31,6 +31,8 @@
       <button id="btn-config" class="chip redondo" type="button" aria-label="Configuración">⚙</button>
     </div>
   </header>
+
+  <button id="aviso-version" class="aviso-version" type="button" hidden>✨ Hay una versión nueva de Lara Guía · toca aquí para actualizar</button>
 
   <section class="perfil-caja">
     <svg id="perfil" viewBox="0 0 1180 330" preserveAspectRatio="xMidYMax meet" aria-label="Perfil de la subida"></svg>

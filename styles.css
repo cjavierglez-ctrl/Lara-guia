@@ -177,3 +177,6 @@ button.chip { font: inherit; font-size: 14px; cursor: pointer; }
 #viaje-seguir-caja[hidden] { display: none; }
 .pf-pulso { transform-box: fill-box; transform-origin: center; animation: pulso 2s ease-out infinite; }
 @keyframes pulso { from { transform: scale(1); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
+.version { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.08); color: var(--suave); letter-spacing: 1px; font-size: 11px; }
+.aviso-version { margin: 6px 26px 0; padding: 14px 18px; border-radius: 16px; border: 0; background: var(--acento); color: #1a1206; font-size: 17px; font-weight: 700; cursor: pointer; }
+.aviso-version[hidden] { display: none; }
