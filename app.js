@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const BASE = window.LARA_RUTA;
-  const VERSION_APP = "24 · 14-dic-2026";
+  const VERSION_APP = "25 · 15-dic-2026";
   const $ = (id) => document.getElementById(id);
   const CLAVE = "lara-guia:" + BASE.id;
   // Si Javier ha editado paradas en el iPad, se usa su versión guardada.
@@ -152,7 +152,8 @@
     const e = (tag, attrs, padre) => el(tag, attrs, padre || perfil);
     const ps = paradasPerfil();
     if (!ps.length) return;
-    const x0 = 64, x1 = W - 64, yb = H - 34, yt = 74;
+    const compacto = H < 200;
+    const x0 = compacto ? 30 : 64, x1 = W - (compacto ? 30 : 64), yb = H - (compacto ? 18 : 34), yt = compacto ? 40 : 74;
     const maxAlt = Math.max(2500, ...ps.map(altitudDe)) + 100;
     const X = (i) => ps.length === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * i / (ps.length - 1);
     const Y = (h) => yb - (yb - yt) * h / maxAlt;
@@ -180,7 +181,7 @@
       const i = ps.findIndex((p) => altitudDe(p) >= desde && altitudDe(p) < hasta);
       if (i < 0 || X(i) - ultimoX < 130) return;
       ultimoX = X(i);
-      e("text", { x: Math.max(X(i) - 8, 16), y: H - 12, class: "pf-zona" }).textContent = nombre;
+      e("text", { x: Math.max(X(i) - 8, 16), y: H - (compacto ? 3 : 12), class: "pf-zona" }).textContent = nombre;
     });
     const linea = "M" + pts.map((q) => q.map((n) => n.toFixed(1)).join(" ")).join(" L");
     e("path", { d: `${linea} L${pts[pts.length - 1][0]} ${yb} L${pts[0][0]} ${yb}Z`, fill: "url(#pf-relleno)" });
@@ -206,7 +207,7 @@
       }
       // Solo se rotula la cumbre: la siguiente parada ya sale en su tarjeta, así nada se monta.
       const ultima = i === ps.length - 1;
-      if (ultima) {
+      if (ultima && !compacto) {
         e("text", { x: x + 8, y: y - 20, "text-anchor": "end", class: "pf-lbl" }, grupo).textContent = p.titulo;
       }
     });
@@ -241,10 +242,11 @@
     const g = el("g", { class: "pf-yo" }, perfil);
     el("circle", { cx: x, cy: y, r: 9, fill: "#3fa7ff", stroke: "#fff", "stroke-width": 3 }, g);
     const texto = `🚕 Estás aquí · ${Math.round(alt).toLocaleString("es-ES")} m`;
-    const ancho = 172, W = perfil.viewBox.baseVal.width;
+    const W = perfil.viewBox.baseVal.width, H = perfil.viewBox.baseVal.height, compacto = H < 200;
+    const ancho = compacto ? 160 : 172, alto = compacto ? 26 : 32, sube = compacto ? 44 : 62;
     const bx = Math.min(Math.max(x - ancho / 2, 8), W - ancho - 8);
-    el("rect", { x: bx, y: y - 62, width: ancho, height: 32, rx: 16, fill: "#ffb547" }, g);
-    el("text", { x: bx + ancho / 2, y: y - 41, "text-anchor": "middle" }, g).textContent = texto;
+    el("rect", { x: bx, y: y - sube, width: ancho, height: alto, rx: alto / 2, fill: "#ffb547" }, g);
+    el("text", { x: bx + ancho / 2, y: y - sube + alto * .68, "text-anchor": "middle" }, g).textContent = texto;
   }
   window.addEventListener("resize", () => dibujarPerfil());
 
@@ -380,7 +382,8 @@
   function pintarFrases(texto) {
     const caja = $("ahora-texto");
     caja.innerHTML = "";
-    partirFrases(texto).forEach((f) => { const sp = document.createElement("span"); sp.className = "fr"; sp.textContent = f; caja.appendChild(sp); });
+    $("ahora-frase").textContent = "";
+    partirFrases(texto).forEach((f) => { const sp = document.createElement("span"); sp.className = "fr"; sp.textContent = f.trim() + " "; caja.appendChild(sp); });
     caja.scrollTop = 0;
   }
   function marcarFrase(frase) {
@@ -388,6 +391,7 @@
     const i = spans.findIndex((sp) => sp.textContent.trim() === frase.trim());
     if (i < 0) return;
     spans.forEach((sp, j) => { sp.classList.toggle("ya", j < i); sp.classList.toggle("ahora", j === i); });
+    $("ahora-frase").textContent = frase.trim();
     const caja = $("ahora-texto");
     caja.scrollTo({ top: Math.max(0, spans[i].offsetTop - caja.offsetTop - caja.clientHeight / 3), behavior: "smooth" });
   }
@@ -529,6 +533,7 @@
     $("btn-pausa").hidden = !estado.sonando;
     $("btn-parar").hidden = !estado.sonando;
     $("btn-pausa").textContent = estado.pausado ? "▶ Seguir" : "⏸ Pausa";
+    if ($("botonera")) mostrarSiguiente();
     $("btn-empezar").hidden = estado.activa;
     $("btn-terminar").hidden = !estado.activa;
     const r = rutaElegida();
@@ -538,7 +543,7 @@
   function pintarAuto() {
     const on = $("auto").checked;
     const b = $("btn-auto");
-    b.textContent = on ? "⏸ Pausar paradas" : "▶ Reanudar paradas";
+    b.textContent = on ? "⏸ Pausar paradas auto" : "▶ Reanudar paradas auto";
     b.classList.toggle("pausadas", !on);
     document.body.classList.toggle("auto-pausado", !on);
   }
@@ -600,29 +605,54 @@
     if (estado.posicion) return faltan.sort((a, b) => distanciaM(estado.posicion, a.coords) - distanciaM(estado.posicion, b.coords))[0];
     return faltan.sort((a, b) => (altitudDe(a) || 0) - (altitudDe(b) || 0))[0];
   }
+  // Botonera: los 3 puntos pendientes más cercanos y un botón para la bienvenida o la despedida.
+  function cercanas(n) {
+    const yaSonando = (p) => estado.sonando && estado.sonando.id === p.id;
+    const faltan = RUTA.paradas.filter((p) => p.coords && textoDe(p).texto && !estado.contadas.has(p.id) && !yaSonando(p) && !(p.automatica === false && !p.coords));
+    if (estado.posicion) faltan.sort((a, b) => distanciaM(estado.posicion, a.coords) - distanciaM(estado.posicion, b.coords));
+    else faltan.sort((a, b) => (altitudDe(a) || 0) - (altitudDe(b) || 0));
+    return faltan.slice(0, n);
+  }
+  function paradaManual() {
+    const r = rutaElegida();
+    const bienvenida = r && r.bienvenida && RUTA.paradas.find((q) => q.id === r.bienvenida);
+    const despedida = RUTA.paradas.find((q) => q.id === "despedida");
+    if (bienvenida && !estado.contadas.has(bienvenida.id)) return [bienvenida, "👋 Bienvenida"];
+    if (despedida) return [despedida, "👋 Despedida"];
+    return [null, ""];
+  }
   function mostrarSiguiente() {
     const sig = siguienteParada();
-    const d = sig && estado.posicion ? distanciaM(estado.posicion, sig.coords) : null;
-    $("dist-siguiente").textContent = sig && d != null ? `Siguiente: ${sig.titulo}, a ${textoDistancia(d)} en línea recta` : "";
-    $("sig-titulo").textContent = sig ? sig.titulo : "Todo contado";
-    if (d != null) {
-      const km = d < 1000 ? [Math.round(d / 10) * 10, "m"] : [(d / 1000).toFixed(1).replace(".", ","), "km"];
-      $("sig-dist").innerHTML = `${km[0]}<small>${km[1]}</small>`;
-    } else $("sig-dist").textContent = "";
-    let info = "";
-    if (sig) {
-      const altSig = altitudDe(sig), altYo = estado.altitud != null ? estado.altitud : null;
-      if (d != null) info = "en línea recta";
-      if (altSig != null && altYo != null && Math.abs(altSig - altYo) > 40) info += (info ? " · " : "") + (altSig > altYo ? "sube " : "baja ") + Math.round(Math.abs(altSig - altYo)) + " m";
-      else if (altSig != null) info += (info ? " · " : "") + "a " + altSig.toLocaleString("es-ES") + " m de altura";
-      if (!estado.posicion) info = (estado.activa ? "Esperando al GPS · " : "") + info;
-    } else info = estado.activa ? "Lara ya ha contado todos los puntos de este viaje." : "";
-    $("sig-info").textContent = info;
-    const pill = $("sig-pill");
-    pill.hidden = !sig;
+    const d0 = sig && estado.posicion ? distanciaM(estado.posicion, sig.coords) : null;
+    $("dist-siguiente").textContent = sig && d0 != null ? `Siguiente: ${sig.titulo}, a ${textoDistancia(d0)} en línea recta` : "";
+    const caja = $("botonera");
+    caja.innerHTML = "";
     const auto = $("auto").checked;
-    pill.textContent = auto ? "Salta sola al llegar" : "Paradas automáticas en pausa";
-    pill.classList.toggle("aviso-pill", !auto);
+    const lista = cercanas(3);
+    const crear = (p, etiqueta, nombre, km, clase) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "card boton-parada" + (clase ? " " + clase : "");
+      b.innerHTML = `<small></small><span class="nm"></span><span class="abajo"><span class="km"></span><span class="go">▶</span></span>`;
+      b.querySelector("small").textContent = etiqueta;
+      b.querySelector(".nm").textContent = nombre;
+      if (nombre.length > 26) b.classList.add("largo");
+      const k = b.querySelector(".km"); k.textContent = km.texto; if (km.gris) k.classList.add("gris");
+      if (p) b.addEventListener("click", () => contarParada(p, "manual"));
+      caja.appendChild(b);
+    };
+    const distancia = (p) => {
+      if (!estado.posicion) { const a = altitudDe(p); return { texto: a != null ? a.toLocaleString("es-ES") + " m de altura" : "Tócala para contarla", gris: true }; }
+      return { texto: textoDistancia(distanciaM(estado.posicion, p.coords)) };
+    };
+    lista.forEach((p, i) => {
+      const etiqueta = i === 0 ? "Siguiente" + (p.automatica ? (auto ? " · salta sola" : " · automáticas en pausa") : "") : "Cerca";
+      crear(p, etiqueta, p.titulo, distancia(p), i === 0 ? "primera" : "");
+    });
+    for (let i = lista.length; i < 3; i++) crear(null, i === 0 ? "Siguiente" : "Cerca", i === 0 ? "Todo contado" : "—", { texto: i === 0 && estado.activa ? "Lara ya ha contado todo lo cercano" : "", gris: true }, "vacio");
+    const [manual, nombre] = paradaManual();
+    if (manual) crear(manual, "A mano", nombre, { texto: "Tócala cuando quieras", gris: true });
+    else crear(null, "A mano", "—", { texto: "", gris: true }, "vacio");
   }
   function arrancarGPS() {
     if (!("geolocation" in navigator)) { chip("estado-gps", "GPS: no disponible", "mal"); return; }

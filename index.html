@@ -35,36 +35,32 @@
   <button id="aviso-version" class="aviso-version" type="button" hidden>✨ Hay una versión nueva de Lara Guía · toca aquí para actualizar</button>
 
   <section class="perfil-caja">
-    <svg id="perfil" viewBox="0 0 1180 330" preserveAspectRatio="xMidYMax meet" aria-label="Perfil de la subida"></svg>
+    <svg id="perfil" viewBox="0 0 1180 120" preserveAspectRatio="xMidYMax meet" aria-label="Perfil de la subida"></svg>
   </section>
 
-  <main class="tarjetas">
-    <section class="card ahora">
+  <section class="card ahora">
+    <div class="ahora-info">
       <p class="kicker" id="ahora-kicker"><span class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="ahora-estado">Listos para salir</span></p>
       <h2 id="ahora-titulo">Lara Guía</h2>
+      <div id="ahora-frase" class="ahora-frase"></div>
       <div id="ahora-texto" class="ahora-texto">Pulsa «Empezar viaje», elige el viaje y Lara irá contando los puntos por donde paséis.</div>
-      <div class="controles">
-        <button id="btn-empezar" class="b primario">▶ Empezar viaje</button>
-        <button id="btn-bienvenida" class="b primario" hidden>👋 Bienvenida</button>
-        <button id="btn-pausa" class="b primario" hidden>⏸ Pausa</button>
-        <button id="btn-parar" class="b" hidden>⏹ Callar</button>
-        <input type="checkbox" id="auto" checked hidden>
-        <button id="btn-auto" class="b auto-btn" type="button">⏸ Paradas auto</button>
-      </div>
-    </section>
+    </div>
+    <div class="controles">
+      <button id="btn-empezar" class="b primario">▶ Empezar viaje</button>
+      <button id="btn-bienvenida" class="b primario nunca" hidden>👋 Bienvenida</button>
+      <button id="btn-pausa" class="b primario" hidden>⏸ Pausa</button>
+      <button id="btn-parar" class="b" hidden>⏹ Callar</button>
+    </div>
+  </section>
 
-    <section class="card sig">
-      <p class="kicker gris">Siguiente</p>
-      <h3 id="sig-titulo">—</h3>
-      <div id="sig-dist" class="sig-dist"></div>
-      <p id="sig-info" class="sig-info"></p>
-      <span id="sig-pill" class="pill" hidden>Salta sola al llegar</span>
-      <div class="sig-botones">
-        <button id="btn-paradas" class="b" type="button">☰ Paradas</button>
-        <button id="btn-terminar" class="b" hidden>🏁 Terminar</button>
-      </div>
-    </section>
-  </main>
+  <main id="botonera" class="botonera" aria-label="Paradas cercanas"></main>
+
+  <footer class="pie">
+    <input type="checkbox" id="auto" checked hidden>
+    <button id="btn-auto" class="b auto-btn" type="button">⏸ Pausar paradas auto</button>
+    <button id="btn-paradas" class="b" type="button">☰ Todas las paradas</button>
+    <button id="btn-terminar" class="b" hidden>🏁 Terminar viaje</button>
+  </footer>
 
   <dialog id="dlg-paradas" class="dlg ancho">
     <div class="dlg-cab"><h2>Paradas</h2>
