@@ -140,14 +140,28 @@
 
   <dialog id="ayuda-gps" class="dlg">
     <div class="dlg-cab"><h2>Activar el GPS</h2><button id="ayuda-cerrar" class="btn primario">Entendido</button></div>
-    <ol class="pasos">
-      <li>Sal de Lara Guía y abre <b>Ajustes</b> del iPad (la rueda gris).</li>
-      <li>Toca <b>Privacidad y seguridad</b> → <b>Localización</b>. Comprueba que <b>Localización</b> está activada (verde).</li>
-      <li>En esa misma lista, baja y toca <b>Sitios web de Safari</b>.</li>
-      <li>Elige <b>Al usar la app</b> (o «Preguntar la próxima vez») y activa <b>Ubicación exacta</b>.</li>
-      <li>Vuelve a Lara Guía, toca <b>▶ Empezar viaje</b> y, si sale el aviso, toca <b>Permitir</b>.</li>
-    </ol>
-    <p class="mini">Si aun así no va: cierra Lara Guía del todo (desliza hacia arriba desde abajo y quítala) y ábrela otra vez.</p>
+    <button id="gps-probar" class="btn primario gps-probar" type="button">📍 Probar el GPS ahora</button>
+    <p id="gps-resultado" class="gps-resultado" hidden></p>
+    <p class="mini">Estás usando: <b id="gps-donde">—</b>. Sigue los pasos de abajo.</p>
+    <div id="pasos-safari">
+      <ol class="pasos">
+        <li>Sal de Lara Guía y abre <b>Ajustes</b> del iPad (la rueda gris).</li>
+        <li>Toca <b>Privacidad y seguridad</b> y luego <b>Localización</b>. Arriba del todo, <b>Localización</b> tiene que estar en verde.</li>
+        <li>En esa misma lista, baja hasta <b>Sitios web de Safari</b>. Elige <b>Al usar la app</b> y activa <b>Ubicación exacta</b>.</li>
+        <li>Vuelve atrás hasta el principio de Ajustes. Toca <b>Apps</b>, luego <b>Safari</b>, baja hasta <b>Ubicación</b> y elige <b>Permitir</b> (o «Preguntar»).</li>
+        <li>Cierra Lara Guía del todo (desliza hacia arriba desde abajo y quítala), ábrela otra vez y toca <b>📍 Probar el GPS ahora</b>. Si sale un aviso, toca <b>Permitir</b>.</li>
+      </ol>
+    </div>
+    <div id="pasos-chrome">
+      <ol class="pasos">
+        <li>Sal de Chrome y abre <b>Ajustes</b> del iPad (la rueda gris).</li>
+        <li>Toca <b>Privacidad y seguridad</b> y luego <b>Localización</b>. Arriba del todo, <b>Localización</b> tiene que estar en verde.</li>
+        <li>En esa misma lista, busca <b>Chrome</b>. Elige <b>Al usar la app</b> y activa <b>Ubicación exacta</b>.</li>
+        <li>Vuelve a Chrome, abre Lara Guía y toca <b>📍 Probar el GPS ahora</b>. Si sale un aviso, toca <b>Permitir</b>.</li>
+        <li>Si no sale el aviso: en Chrome toca el icono que hay a la izquierda de la dirección de la página, entra en <b>Permisos</b> y activa <b>Ubicación</b>.</li>
+      </ol>
+    </div>
+    <p class="mini">Importante: los iPad que son solo Wi‑Fi (sin tarjeta SIM) no llevan GPS dentro. En casa se ubican por el Wi‑Fi, pero en el taxi necesitan un iPad con SIM («Wi‑Fi + Cellular») o un GPS Bluetooth.</p>
   </dialog>
 
   <dialog id="editor" class="dlg">

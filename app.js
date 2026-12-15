@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const BASE = window.LARA_RUTA;
-  const VERSION_APP = "27 · 15-dic-2026";
+  const VERSION_APP = "28 · 15-dic-2026";
   const $ = (id) => document.getElementById(id);
   const CLAVE = "lara-guia:" + BASE.id;
   // Si Javier ha editado paradas en el iPad, se usa su versión guardada.
@@ -581,6 +581,41 @@
     $("ahora-texto").scrollTop = 0;
   }
 
+  // ---------- Ayuda y prueba del GPS ----------
+  function dondeEstoy() {
+    const ua = navigator.userAgent;
+    if (/CriOS/.test(ua)) return "chrome";
+    if (/FxiOS|EdgiOS/.test(ua)) return "otro";
+    if (navigator.standalone || matchMedia("(display-mode: standalone)").matches) return "app";
+    return /Mac OS X|iPad|iPhone/.test(ua) && !/Chrome\//.test(ua) ? "safari" : "otro";
+  }
+  function prepararAyudaGPS() {
+    if (!$("ayuda-gps").open) return;
+    const d = dondeEstoy();
+    $("gps-donde").textContent = { chrome: "Chrome", app: "la app instalada en la pantalla de inicio (usa los permisos de Safari)", safari: "Safari", otro: "otro navegador" }[d];
+    $("pasos-chrome").hidden = d !== "chrome";
+    $("pasos-safari").hidden = d === "chrome";
+  }
+  function probarGPS() {
+    const r = $("gps-resultado"); r.hidden = false; r.className = "gps-resultado";
+    if (!("geolocation" in navigator)) { r.textContent = "❌ Este navegador no tiene GPS."; r.classList.add("mal"); return; }
+    r.textContent = "⏳ Buscando tu posición… (puede tardar hasta 30 segundos)";
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        r.textContent = `✅ ¡El GPS funciona! Precisión: ±${Math.round(pos.coords.accuracy)} m.` + (pos.coords.accuracy > 200 ? " La precisión es mala: probablemente el iPad se está ubicando por Wi‑Fi, no por GPS." : "");
+        r.classList.add("ok");
+        if (estado.activa) arrancarGPS();
+      },
+      (err) => {
+        r.classList.add("mal");
+        r.textContent = err.code === 1 ? "❌ Sin permiso. El iPad no deja a la página usar la ubicación. Sigue los pasos de abajo, en orden."
+          : err.code === 2 ? "❌ Hay permiso, pero el iPad no encuentra su posición. Comprueba que «Localización» está en verde. Si tu iPad es solo Wi‑Fi, no tiene GPS: necesita Wi‑Fi cerca para ubicarse."
+          : "❌ Tarda demasiado. Sal a un sitio abierto, o acércate a una ventana, y vuelve a probar.";
+      },
+      { enableHighAccuracy: true, timeout: 30000, maximumAge: 0 }
+    );
+  }
+
   // ---------- GPS y geocercas ----------
   function alMoverse(coords, precision) {
     estado.posicion = coords;
@@ -665,7 +700,8 @@
           chip("estado-gps", "GPS: sin permiso · toca aquí", "mal");
           estado.gpsSinPermiso = true;
           aviso("El GPS no tiene permiso", "Toca el botón rojo «GPS» de arriba y te explico cómo activarlo en los Ajustes del iPad. Mientras tanto puedes contar las paradas tocándolas.");
-        } else chip("estado-gps", "GPS: buscando señal…", "");
+        } else chip("estado-gps", err.code === 2 ? "GPS: el iPad no da posición · toca aquí" : "GPS: buscando señal…", err.code === 2 ? "mal" : "");
+        if (err.code === 2) estado.gpsSinPermiso = true;
       },
       { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 }
     );
@@ -806,6 +842,8 @@
     $("cfg-cerrar").addEventListener("click", () => $("config").close());
     $("btn-ayuda-gps").addEventListener("click", () => { $("config").close(); $("ayuda-gps").showModal(); });
     $("ayuda-cerrar").addEventListener("click", () => $("ayuda-gps").close());
+    $("ayuda-gps").addEventListener("toggle", prepararAyudaGPS);
+    $("gps-probar").addEventListener("click", probarGPS);
     $("estado-gps").addEventListener("click", () => {
       if (estado.gpsSinPermiso || !("geolocation" in navigator)) $("ayuda-gps").showModal();
       else if (!estado.activa) empezar();
