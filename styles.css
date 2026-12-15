@@ -221,3 +221,57 @@ button.chip { font: inherit; font-size: 14px; cursor: pointer; }
 .gps-resultado { font-size: 18px; line-height: 1.4; padding: 12px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--borde); margin: 0 0 10px; }
 .gps-resultado.ok { border-color: var(--verde); color: var(--verde); }
 .gps-resultado.mal { border-color: var(--rojo); color: #ffd0c9; }
+
+/* ---------- iPhone en vertical (v29) ---------- */
+@media (max-width: 600px) {
+  .barra { padding: 10px 14px 2px; }
+  .marca h1 { font-size: 24px; white-space: nowrap; }
+  .sub { font-size: 10px; letter-spacing: 1.5px; white-space: nowrap; }
+  .estados { gap: 6px; flex-wrap: nowrap; }
+  .chip { padding: 7px 10px; font-size: 13px; }
+  .chip.redondo { width: 36px; height: 36px; }
+  .selector select { font-size: 13px; }
+  .perfil-caja { height: 9vh; min-height: 56px; margin: 0 14px; }
+  .ahora { margin: 6px 12px 0; padding: 12px 14px; flex-direction: column; align-items: stretch; gap: 10px; border-radius: 22px; }
+  .ahora h2 { font-size: 22px; }
+  .ahora-texto { font-size: 14px; -webkit-line-clamp: 1; }
+  .ahora .kicker { font-size: 11px; letter-spacing: 1.5px; }
+  .controles { gap: 10px; }
+  .controles .b { flex: 1; min-width: 0; min-height: 54px; font-size: 17px; padding: 0 8px; border-radius: 16px; white-space: nowrap; flex: 1 1 auto; }
+  html, body { height: auto; min-height: 100%; }
+  body { overflow-y: auto; }
+  .chip { white-space: nowrap; }
+  #nombre-ruta { display: none; }
+  .barra { gap: 8px; }
+  .marca { flex: none; }
+  .estados { min-width: 0; }
+  #estado-gps { overflow: hidden; text-overflow: ellipsis; padding: 7px 9px; font-size: 12px; }
+  .estados .selector { padding: 7px 8px; }
+  .sub { letter-spacing: 1px; }
+  .botonera { flex: none; grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: auto; margin: 10px 12px 0; row-gap: 14px; }
+  .boton-parada { min-height: 104px; padding-top: 14px !important; padding-bottom: 14px !important; }
+  .boton-parada { padding: 0 14px 0 18px; column-gap: 10px; border-radius: 20px; }
+  .boton-parada small { font-size: 11px; letter-spacing: 1.5px; }
+  .boton-parada .nm { font-size: clamp(20px, 5.8vw, 25px); margin-top: 2px; -webkit-line-clamp: 2; }
+  .boton-parada .km, .boton-parada .km.gris { font-size: 15px; }
+  .boton-parada .go { width: 52px; height: 52px; font-size: 20px; grid-row: 1 / 5; }
+  .pie { margin: 12px 12px 14px; gap: 10px; }
+  .pie .b { min-height: 52px; font-size: 15px; padding: 0 8px; border-radius: 16px; }
+}
+/* ---------- iPhone en horizontal: se puede desplazar ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  html, body { height: auto; }
+  body { overflow-y: auto; }
+  .perfil-caja { display: none; }
+  .barra { padding: 8px 20px 0; }
+  .ahora { padding: 10px 14px; }
+  .ahora h2 { font-size: 22px; }
+  .ahora-texto { -webkit-line-clamp: 1; font-size: 14px; }
+  .controles .b { min-width: 0; min-height: 52px; font-size: 18px; padding: 0 16px; }
+  .botonera { grid-template-rows: auto auto; }
+  .boton-parada { min-height: 118px; }
+  .boton-parada { min-height: 124px; padding-top: 12px; padding-bottom: 12px; }
+  .boton-parada .nm { font-size: 22px; -webkit-line-clamp: 2; }
+  .boton-parada .go { width: 54px; height: 54px; }
+  .pie .b { min-height: 50px; font-size: 16px; }
+}
