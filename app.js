@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const BASE = window.LARA_RUTA;
-  const VERSION_APP = "25 · 15-dic-2026";
+  const VERSION_APP = "26 · 15-dic-2026";
   const $ = (id) => document.getElementById(id);
   const CLAVE = "lara-guia:" + BASE.id;
   // Si Javier ha editado paradas en el iPad, se usa su versión guardada.
@@ -636,7 +636,6 @@
       b.innerHTML = `<small></small><span class="nm"></span><span class="abajo"><span class="km"></span><span class="go">▶</span></span>`;
       b.querySelector("small").textContent = etiqueta;
       b.querySelector(".nm").textContent = nombre;
-      if (nombre.length > 26) b.classList.add("largo");
       const k = b.querySelector(".km"); k.textContent = km.texto; if (km.gris) k.classList.add("gris");
       if (p) b.addEventListener("click", () => contarParada(p, "manual"));
       caja.appendChild(b);

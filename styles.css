@@ -40,7 +40,7 @@ button { font-family: inherit; }
 .selector select option { color: #000; }
 
 /* Perfil de la subida: franja fina arriba */
-.perfil-caja { flex: none; height: 15vh; min-height: 96px; max-height: 150px; margin: 0 26px; position: relative; }
+.perfil-caja { flex: none; height: 14vh; min-height: 80px; max-height: 150px; margin: 0 26px; position: relative; }
 #perfil { width: 100%; height: 100%; display: block; overflow: visible; }
 .pf-zona { font-size: 10px; letter-spacing: 2px; font-weight: 700; fill: rgba(255,255,255,.3); }
 .pf-alt { display: none; }
@@ -67,7 +67,7 @@ body.hablando.pausado .onda i { animation-play-state: paused; }
 .nunca { display: none !important; }
 
 /* «Ahora»: una franja con lo que suena y Pausa / Callar */
-.ahora { flex: none; margin: 10px 26px 0; padding: 14px 18px 14px 24px; display: flex; align-items: center; gap: 16px; }
+.ahora { flex: none; margin: 8px 26px 0; padding: clamp(10px, 1.6vh, 14px) 18px clamp(10px, 1.6vh, 14px) 24px; display: flex; align-items: center; gap: 16px; }
 .ahora-info { flex: 1; min-width: 0; }
 .ahora h2 { font-family: var(--serif); font-weight: 700; font-size: 30px; line-height: 1.1; margin: 4px 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ahora-texto { font-size: 16px; line-height: 1.35; color: var(--suave); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -75,29 +75,30 @@ body.hablando.pausado .onda i { animation-play-state: paused; }
 body.hablando .ahora-frase:not(:empty) { display: block; }
 body.hablando .ahora-frase:not(:empty) + .ahora-texto { display: none; }
 .controles { display: flex; gap: 12px; flex: none; }
-.controles .b { min-width: 170px; min-height: 76px; font-size: 22px; }
+.controles .b { min-width: 170px; min-height: clamp(60px, 9vh, 76px); font-size: 22px; }
 body.auto-pausado .ahora { border-color: rgba(255,181,71,.5); }
 
 /* Botonera: 4 botones enormes con las paradas cercanas */
-.botonera { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; margin: 14px 26px 0; }
-.boton-parada { position: relative; text-align: left; color: var(--texto); font-family: inherit; cursor: pointer; padding: 18px 22px;
-  display: flex; flex-direction: column; justify-content: space-between; min-height: 0; overflow: hidden; }
+.botonera { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: clamp(10px, 1.6vh, 14px); margin: clamp(10px, 1.6vh, 14px) 26px 0; }
+.boton-parada { position: relative; text-align: left; color: var(--texto); font-family: inherit; cursor: pointer; padding: 0 clamp(16px, 2vw, 26px);
+  display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto auto 1fr; column-gap: 16px; align-items: center; min-height: 0; overflow: hidden; }
 .boton-parada:active { transform: scale(.985); }
-.boton-parada small { font-size: 14px; font-weight: 700; letter-spacing: 2px; color: var(--suave); text-transform: uppercase; }
-.boton-parada .nm { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.3vw, 40px); line-height: 1.16; margin: 6px 0; flex: none;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding-bottom: .18em; }
-.boton-parada.largo .nm { font-size: clamp(20px, 2.3vw, 28px); -webkit-line-clamp: 3; }
-.boton-parada .abajo { display: flex; justify-content: space-between; align-items: flex-end; }
-.boton-parada .km { font-size: 24px; font-weight: 700; color: var(--acento); }
-.boton-parada .km.gris { color: var(--suave); font-size: 18px; }
-.boton-parada .go { width: 66px; height: 66px; border-radius: 50%; background: var(--acento); color: #1a1206; display: grid; place-items: center; font-size: 26px; flex: none; }
+.boton-parada small { grid-column: 1; grid-row: 2; font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--suave); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Todos los nombres con el mismo tamaño, que depende del espacio disponible */
+.boton-parada .nm { grid-column: 1; grid-row: 3; font-family: var(--serif); font-weight: 700; font-size: clamp(22px, min(2.9vw, 4.6vh), 38px); line-height: 1.15; margin: 4px 0 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding-bottom: .12em; }
+.boton-parada .abajo { display: contents; }
+.boton-parada .km { grid-column: 1; grid-row: 4; align-self: start; font-size: clamp(17px, 2.6vh, 22px); font-weight: 700; color: var(--acento); }
+.boton-parada .km.gris { color: var(--suave); font-size: clamp(15px, 2.2vh, 18px); }
+.boton-parada .go { grid-column: 2; grid-row: 1 / 5; align-self: center; width: clamp(52px, 9vh, 72px); height: clamp(52px, 9vh, 72px); border-radius: 50%;
+  background: var(--acento); color: #1a1206; display: grid; place-items: center; font-size: clamp(20px, 3vh, 28px); }
 .boton-parada.primera { background: linear-gradient(150deg, rgba(255,181,71,.25), rgba(255,181,71,.06)); border-color: rgba(255,181,71,.6); }
 .boton-parada.vacio { opacity: .45; cursor: default; }
-.boton-parada.vacio .go { display: none; }
+.boton-parada.vacio .go { visibility: hidden; }
 
 /* Pie con los botones del viaje */
-.pie { flex: none; display: flex; gap: 14px; margin: 14px 26px 20px; }
-.pie .b { flex: 1; min-height: 64px; font-size: 19px; }
+.pie { flex: none; display: flex; gap: 14px; margin: clamp(10px, 1.6vh, 14px) 26px clamp(12px, 2vh, 20px); }
+.pie .b { flex: 1; min-height: clamp(54px, 8vh, 64px); font-size: 19px; }
 .auto-btn.pausadas { background: rgba(255,181,71,.16); color: var(--acento); border-color: rgba(255,181,71,.6); }
 
 @media (orientation: portrait) {
